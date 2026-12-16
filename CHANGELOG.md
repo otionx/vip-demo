@@ -3,6 +3,9 @@
 Every update to this demo is listed here with its version number.
 The current version is also shown at the bottom of every screen.
 
+## Version 3.1 - 16 Dec 2026
+- Announcements: the Project ID field is removed from the "New update" form. An update goes to everyone in the chosen group.
+
 ## Version 3.0 - 16 Dec 2026
 - Layout map controls: zoom in, zoom out, fit the whole layout and full screen buttons on the map. Drag to move around; Ctrl and scroll (or pinch on a trackpad) also zooms. Zoom goes up to 12 times for large layouts.
 - The map keeps its zoom and position after a plot is blocked, booked or released.

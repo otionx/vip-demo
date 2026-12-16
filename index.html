@@ -237,7 +237,7 @@ details.filt>summary{cursor:pointer;color:var(--brand);font-weight:500;min-heigh
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
 /* ---------- helpers ---------- */
-const APP_VERSION='3.0';
+const APP_VERSION='3.1';
 const ur=(p,u)=>u.rate||p.rate+(u.rise||0);
 const uq=n=>typeof n==='number'?n:"'"+String(n).replace(/[^\w-]/g,'')+"'",uv=v=>/^\d+$/.test(v)?+v:v,UW=p=>p.type==='Apartments'?'Flat':p.type==='Villas'?'Villa':'Plot';function nop(){}
 const $=s=>document.querySelector(s);
@@ -1035,16 +1035,15 @@ function ntPrev(){const t=S.nt,a=AUD[t.aud].a;return `<div class="card" style="b
 function ntRef(){$('#ntOut').innerHTML=ntPrev()}
 function ntSend(){const t=S.nt,a=AUD[t.aud].a;if(!t.title.trim())return toast('Write a title for the update');if(!t.body.trim())return toast('Write the message');const r=reachText(a,t.pid);if(r==='Nobody')return toast('Nobody matches this choice. Pick another group or project');
  notices.unshift({id:++ntSeq,kind:'update',title:t.title.trim(),body:t.body.trim(),aud:a,pid:t.pid||null,when:TODAY});if(t.wa)logWA(audText(a)+(t.pid?' · '+P(t.pid).name:''),'Group','notice');S.nt={aud:'all',pid:'',title:'',body:'',wa:false};render();toast('Update sent to '+r)}
-V.notify=()=>{const t=S.nt||(S.nt={aud:'all',pid:'',title:'',body:'',wa:false});
+V.notify=()=>{const t=S.nt||(S.nt={aud:'all',pid:'',title:'',body:'',wa:false});t.pid='';
  return head('Announcements','Send an update from the Managing Director to the app logins of everyone, associates, customers or office staff.')+
  `<div class="split"><div class="card"><div class="row sb"><h2>New update</h2><span class="pill b">From: Managing Director</span></div>
  <div><div style="font-size:13px;color:var(--muted);margin-bottom:6px">Send to</div><div class="tabs" role="group" aria-label="Send to">${Object.entries(AUD).map(([k,v])=>`<button aria-pressed="${t.aud===k}" onclick="S.nt.aud='${k}';render()">${v.l}</button>`).join('')}</div></div>
- <div class="form"><label class="f">Project ID<select onchange="S.nt.pid=this.value;ntRef()"><option value="">All projects</option>${projects.map(p=>`<option value="${p.id}" ${t.pid===p.id?'selected':''}>${p.id} · ${esc(p.name)}</option>`).join('')}</select></label>
- <label class="f" style="grid-column:1/-1">Title<input maxlength="80" value="${esc(t.title)}" oninput="S.nt.title=this.value;ntRef()" placeholder="For example: Office closed on 25 Dec"></label>
+ <div class="form"><label class="f" style="grid-column:1/-1">Title<input maxlength="80" value="${esc(t.title)}" oninput="S.nt.title=this.value;ntRef()" placeholder="For example: Office closed on 25 Dec"></label>
  <label class="f" style="grid-column:1/-1">Message<textarea rows="4" maxlength="500" oninput="S.nt.body=this.value;ntRef()" placeholder="Write the update or information">${esc(t.body)}</textarea></label></div>
  <label class="vchk"><input type="checkbox" ${t.wa?'checked':''} onchange="S.nt.wa=this.checked;ntRef()">Also send on WhatsApp</label>
  <div class="row"><button class="btn p" onclick="ntSend()">${ic('bell')}Send update</button></div>
- <p class="lead" style="margin:0">Only the Managing Director login can send updates. Choosing a project sends to that project's customers only; directors, associates and staff work across all projects.</p></div>
+ <p class="lead" style="margin:0">Only the Managing Director login can send updates.</p></div>
  <div class="card"><h2>How it will appear</h2><div id="ntOut" style="display:flex;flex-direction:column;gap:14px">${ntPrev()}</div></div></div>
  <div class="card"><h2>Sent updates and document alerts</h2>${table(['Date','Type','Title','Sent to','Project','Reached'],notices.map(n=>[fd(n.when),n.kind==='doc'?pill('Document').replace('class="pill "','class="pill b"'):pill('Update').replace('class="pill "','class="pill g"'),`<span style="white-space:normal"><b style="font-weight:600">${esc(n.title)}</b><br><span style="color:var(--muted)">${esc(n.body)}</span></span>`,audText(n.aud),n.pid?esc(P(n.pid).name):'All projects',`<span style="white-space:normal">${reachText(n.aud,n.pid)}</span>`]))}</div>`};
 
