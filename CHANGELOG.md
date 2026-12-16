@@ -3,6 +3,15 @@
 Every update to this demo is listed here with its version number.
 The current version is also shown at the bottom of every screen.
 
+## Version 6.0 - 17 Dec 2026
+Directors and associates app, scrolling and transitions rebuilt after the reference video:
+- Collapsing top: the name, bell and profile row scrolls away with the page. The search bar and the icon tabs stay pinned at the top.
+- Colour transition: the pinned area keeps the hero colour while the hero is behind it, then changes smoothly to the light page colour once the page has scrolled past the hero, with dark icons and a soft shadow.
+- Themed tabs: All, Calls, Visits, Payments and New each change the whole top section. The colour shifts smoothly (navy, deep green, blue, indigo, teal) and the hero shows that tab's own headline and button, for example "2 calls to make" with "Start calling".
+- Loading shimmer: switching a tab shows placeholder cards for a moment, then the cards fade in.
+- "Back to top" button appears after scrolling down.
+- Other screens: on Leads the search bar and add button stay pinned; on Projects the project picker stays pinned; on My team, Notifications, Profile and a lead's page a slim white title bar appears when scrolled. The large title scrolls away on all of them.
+
 ## Version 5.6 - 17 Dec 2026
 - Directors and associates app, home screen: the bar that appears at the top while scrolling is now solid white, with a thin line and a light shadow under it, instead of a see-through shade. Nothing shows through it.
 
