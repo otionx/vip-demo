@@ -3,6 +3,9 @@
 Every update to this demo is listed here with its version number.
 The current version is also shown at the bottom of every screen.
 
+## Version 3.3 - 16 Dec 2026
+- Announcements: "Send to" now allows more than one group at a time, for example Directors and associates together with Customers. Choosing Everyone clears the group choices, and choosing a group switches Everyone off.
+
 ## Version 3.2 - 16 Dec 2026
 - Announcements: the Project column is removed from the "Sent updates and document alerts" table.
 
