@@ -3,6 +3,13 @@
 Every update to this demo is listed here with its version number.
 The current version is also shown at the bottom of every screen.
 
+## Version 3.9 - 16 Dec 2026
+- Directors and associates app, home screen: the running bonanza is now the hero at the top, showing the prize, the target, days left and the person's own progress (their bookings and their team's). With more than one bonanza the hero swipes sideways.
+- Today's alerts are now a row of coloured tiles that swipe sideways: missed follow-ups (red), calls due today (green), site visits to confirm or happening today (blue) and new leads not called yet (navy). Tapping a tile opens that lead.
+- Order of the home screen: bonanza, today's alerts, payment follow-ups, project carousel.
+- Office web app, Announcements: a "Bonanza for directors and associates" card to start a bonanza (name, prize, bookings needed, last date) and remove one. Starting a bonanza also sends an update to directors and associates.
+- Bonanza progress also appears under Profile > Earnings.
+
 ## Version 3.8 - 16 Dec 2026
 - Directors and associates app, profile: My customers and Earnings are now two options on the profile. Each opens its own screen with a Back to profile button, instead of being shown on the profile itself. Sign out stays at the bottom.
 
