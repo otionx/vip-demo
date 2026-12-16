@@ -3,6 +3,10 @@
 Every update to this demo is listed here with its version number.
 The current version is also shown at the bottom of every screen.
 
+## Version 6.3 - 17 Dec 2026
+- Directors and associates app, Goa bonanza banner: the wave animation is rebuilt. The whole sea now moves, from the horizon down to the shore and behind the people, instead of only part of it. The water shifts in thin horizontal bands that are out of step with each other (more movement near the shore, less near the horizon), and soft light bands roll in toward the beach. The drawn foam lines are removed.
+- A mask picture (`bonanza-goa-sea.png`) marks exactly which part of the banner is water, so the people, island, loungers and text stay still.
+
 ## Version 6.2 - 17 Dec 2026
 - Directors and associates app, Goa bonanza banner: the sea in the background now moves. The water ripples gently and two thin foam lines drift across the waves. The effect is limited to the sea area, so the people, the island and the text stay still. It switches off when the phone is set to reduce motion.
 
