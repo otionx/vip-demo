@@ -3,6 +3,12 @@
 Every update to this demo is listed here with its version number.
 The current version is also shown at the bottom of every screen.
 
+## Version 3.6 - 16 Dec 2026
+- Saved data: everything entered (projects, clients and bookings, associates, receipts, vouchers, office staff, announcements, documents, customer follow-ups) is now saved in the browser and is still there after the page is closed and opened again. Before this, all entries were lost on closing.
+- The data is saved on that one browser and device only. It is not shared between people or devices; that needs the live server version. Uploaded layout drawings and photos are not kept.
+- Settings > Rules has a "Saved data" card with a "Reset to the sample data" button.
+- Master data > Client is now a working screen: every client is listed with project, unit and associate, and the Personal, KYC and bank, and Nominee details can be entered and saved for each client.
+
 ## Version 3.5 - 16 Dec 2026
 - Directors and associates app, new Customers tab (replaces Leads): each customer has a Call button, a WhatsApp button and a history of every call and note.
 - After a call the associate records what happened (Connected, No answer, Busy, Switched off, Wrong number), the customer's interest (Interested, 50-50, Not interested) and the feedback note.
