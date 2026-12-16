@@ -3,6 +3,9 @@
 Every update to this demo is listed here with its version number.
 The current version is also shown at the bottom of every screen.
 
+## Version 5.3 - 17 Dec 2026
+- Directors and associates app, home screen: the green bar that appears while scrolling is no longer a solid band with a hard edge. It is now a soft lime shade that is full at the top and fades away into the page, so the content shows through underneath.
+
 ## Version 5.2 - 17 Dec 2026
 - Directors and associates app, home screen: the slim bar that appears at the top while scrolling is now the VIP lime green instead of dark blue, with the name in navy, a white bell button and a navy profile button.
 
