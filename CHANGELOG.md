@@ -3,6 +3,9 @@
 Every update to this demo is listed here with its version number.
 The current version is also shown at the bottom of every screen.
 
+## Version 4.4 - 16 Dec 2026
+- Mobile apps (directors and associates, customer, joining form): the scroll bar on the right side of the phone screen is removed. The screen still scrolls by swipe, mouse wheel or trackpad.
+
 ## Version 4.3 - 16 Dec 2026
 - Directors and associates app, top section of the inner screens (Projects, Leads, Team, Notifications, Profile): a soft lime gradient that fades into the page, with a small "VIP Associate" label, a large bold screen title, a one-line summary, and round bell and profile buttons.
 - On Leads the white search bar sits inside the gradient with the add button beside it; on Projects the project picker does.
