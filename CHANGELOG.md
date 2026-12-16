@@ -3,6 +3,10 @@
 Every update to this demo is listed here with its version number.
 The current version is also shown at the bottom of every screen.
 
+## Version 4.3 - 16 Dec 2026
+- Directors and associates app, top section of the inner screens (Projects, Leads, Team, Notifications, Profile): a soft lime gradient that fades into the page, with a small "VIP Associate" label, a large bold screen title, a one-line summary, and round bell and profile buttons.
+- On Leads the white search bar sits inside the gradient with the add button beside it; on Projects the project picker does.
+
 ## Version 4.2 - 16 Dec 2026
 - Directors and associates app: the dark rounded block at the top of the inner screens (Projects, Leads, Team, Notifications, Profile) is replaced by a clean flat title bar: white, edge to edge, with the screen title, a one-line summary, and the bell and profile icons. Only the home screen keeps the dark hero.
 - Leads: the search bar, add button and count tiles are back on the light background under the title bar.
