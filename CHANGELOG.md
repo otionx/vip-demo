@@ -3,6 +3,9 @@
 Every update to this demo is listed here with its version number.
 The current version is also shown at the bottom of every screen.
 
+## Version 5.0 - 16 Dec 2026
+- Directors and associates app, home screen top: it now behaves like the other screens. The title area (small "VIP Associate" label, the name in large bold text, ID and date, bell and profile buttons) stays in place, and when the page is scrolled it fades softly into the content instead of ending in a hard edge. The slim bar from Version 4.9 is removed.
+
 ## Version 4.9 - 16 Dec 2026
 - Directors and associates app, home screen: the top section no longer disappears completely when scrolling. The large header still scrolls away with the hero, and a slim dark blue bar slides in at the top with the name, bell and profile buttons. It is about half the height of the old fixed header, so it does not block the content. Scrolling back to the top hides it and shows the full header again.
 
