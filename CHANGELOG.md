@@ -3,6 +3,11 @@
 Every update to this demo is listed here with its version number.
 The current version is also shown at the bottom of every screen.
 
+## Version 7.1 - 17 Dec 2026
+- Follow-up alarm, 5 minutes before the time: the pop-up now appears over whatever screen of the app is open, checks again every time the app is opened or brought back to the front, rings three times, and flashes the browser tab title until it is answered.
+- If the follow-up time passed while the app was in the background, the pop-up appears as soon as the app is opened again ("Follow-up was due at 11:07"), for up to an hour afterwards.
+- Screen notification: once the associate allows alerts, the alarm also shows as a notification on the phone or computer screen when the app is in the background. The app asks for this the first time a follow-up is saved, and there is a "Turn on screen alerts" button on the Leads screen. A small helper file (`sw.js`) is added for this.
+
 ## Version 7.0 - 17 Dec 2026
 - Directors and associates app: a separate round **Social** button beside the bottom menu, with a count of new items. It opens all the social media content posted by the office: Posts, Reels and YouTube videos, with filters and a reels strip at the top.
 - Sharing: each item has Share, WhatsApp and Copy buttons. On a phone, Share opens the phone's own share list (WhatsApp chats and groups, WhatsApp Status, Facebook, Instagram and others) with the picture and caption. Where that is not available, a share sheet offers WhatsApp chats and groups, WhatsApp Status, Facebook, Instagram and Copy caption.
