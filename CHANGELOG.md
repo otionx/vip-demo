@@ -3,6 +3,13 @@
 Every update to this demo is listed here with its version number.
 The current version is also shown at the bottom of every screen.
 
+## Version 7.0 - 17 Dec 2026
+- Directors and associates app: a separate round **Social** button beside the bottom menu, with a count of new items. It opens all the social media content posted by the office: Posts, Reels and YouTube videos, with filters and a reels strip at the top.
+- Sharing: each item has Share, WhatsApp and Copy buttons. On a phone, Share opens the phone's own share list (WhatsApp chats and groups, WhatsApp Status, Facebook, Instagram and others) with the picture and caption. Where that is not available, a share sheet offers WhatsApp chats and groups, WhatsApp Status, Facebook, Instagram and Copy caption.
+- The associate's name and mobile number are added to the end of every shared caption, so enquiries come back to that associate.
+- Office web app: Home > Social media, to post a Post, Reel or YouTube video with title, caption, link, picture and project. Posting also sends an update to directors and associates. The list shows how many times each item was shared and by whom.
+- Posted content and share counts are saved with the rest of the data.
+
 ## Version 6.4 - 17 Dec 2026
 - Directors and associates app, Goa bonanza banner: the title, the date line and the plane are no longer part of the picture. They were removed from the artwork (`bonanza-goa-bg.jpg` is the cleaned picture) and redrawn as live, animated elements.
 - Title: "Win a Goa trip for two" comes in word by word, and a light sweep passes through the lime words every few seconds.
