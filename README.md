@@ -3,7 +3,7 @@
 Clickable demo of the Vedam Infra Projects application. All names and figures are sample data.
 Nothing is saved: the data resets every time the page is refreshed.
 
-**Current version: 2.4** (see `CHANGELOG.md` for what changed in each version)
+**Current version: 2.5** (see `CHANGELOG.md` for what changed in each version)
 
 ## Files
 - `index.html` - the whole demo

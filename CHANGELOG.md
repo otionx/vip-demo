@@ -3,6 +3,11 @@
 Every update to this demo is listed here with its version number.
 The current version is also shown at the bottom of every screen.
 
+## Version 2.5 - 16 Dec 2026
+- Apartments: floor-rise charge per sq.ft for each floor from a chosen floor upward, shown in every flat's rate and total.
+- Apartments: car parking sold separately per slot, chosen at booking and listed on the cost summary and client ledger. Parking earns no commission.
+- Apartments: a floor can mix flat types and sizes (for example 2 BHK and 3 BHK), set flat by flat in the New project form.
+
 ## Version 2.4 - 16 Dec 2026
 - New project now works: create open plots, villas or apartment projects with price, extra charges, units and commission.
 - Apartments are set up by blocks, floors and flats per floor, numbered by floor (101, 201) with the block letter when there is more than one block (B-304).
