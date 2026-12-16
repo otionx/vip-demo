@@ -3,6 +3,10 @@
 Every update to this demo is listed here with its version number.
 The current version is also shown at the bottom of every screen.
 
+## Version 4.8 - 16 Dec 2026
+- Directors and associates app, top section of the inner screens (Projects, Leads, My team, Notifications, Profile): the gradient is now dark blue (VIP navy) instead of lime, fading into the page the same way. The title and summary are white, the small "VIP Associate" label and the profile button are lime.
+- On Leads the add button is lime; the "Back" buttons on lead and profile sub-screens are restyled to sit on the dark top.
+
 ## Version 4.7 - 16 Dec 2026
 - Directors and associates app, home screen: the header no longer stays fixed over the content. It is now part of the hero and scrolls away with the page, so nothing blocks the alerts and projects while scrolling. Scrolling back to the top brings back the name, bell and profile buttons; the bottom menu stays in place.
 
