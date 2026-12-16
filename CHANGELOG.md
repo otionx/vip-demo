@@ -3,6 +3,9 @@
 Every update to this demo is listed here with its version number.
 The current version is also shown at the bottom of every screen.
 
+## Version 4.7 - 16 Dec 2026
+- Directors and associates app, home screen: the header no longer stays fixed over the content. It is now part of the hero and scrolls away with the page, so nothing blocks the alerts and projects while scrolling. Scrolling back to the top brings back the name, bell and profile buttons; the bottom menu stays in place.
+
 ## Version 4.6 - 16 Dec 2026
 - Office web app: the small up and down scroll control at the right end of the menu rows (for example Home / Announcements) is removed on every section. The same is done for the main menu and the tab rows.
 
