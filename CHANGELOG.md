@@ -3,6 +3,13 @@
 Every update to this demo is listed here with its version number.
 The current version is also shown at the bottom of every screen.
 
+## Version 3.4 - 16 Dec 2026
+- New project, extra charges by facing: for open plots and villas the extra charge per sq.yd (or sq.ft) is set separately for East facing, North facing, North-East corner, other corners and all other plots. Each plot is charged its facing rate multiplied by its own area. Changing a plot's facing or area recalculates its extra charge.
+- New project, Excel upload: the plot list can be uploaded as an Excel file (.xlsx, .xls) or CSV with Plot No, Area and Facing columns, and an optional Status column (Available or Mortgage). Any numbering is accepted (1, 2, 3 or A-101 or 45A). Repeated numbers, missing areas and unclear facings are reported before the project is created. A sample file can be downloaded.
+- Larger layouts: up to 5,000 plots can be typed in (was 200), and up to 50 per row in the standard drawing.
+- Numbering: when typing the count, the first plot number and an optional prefix can be set.
+- The plots step now offers three ways: Upload Excel, Read from layout drawing, Type the count.
+
 ## Version 3.3 - 16 Dec 2026
 - Announcements: "Send to" now allows more than one group at a time, for example Directors and associates together with Customers. Choosing Everyone clears the group choices, and choosing a group switches Everyone off.
 
