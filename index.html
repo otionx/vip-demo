@@ -55,6 +55,10 @@ main{flex:1;overflow:auto;padding:32px 28px 40px;min-width:0}
 .split{display:grid;gap:16px;grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
 .tile{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow)}
 .tile small{color:var(--muted);display:block;font-size:13px;margin-bottom:4px}.tile b{font-size:22px;line-height:1.25;font-weight:650;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.qa{display:grid;gap:12px;grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:980px){.qa{grid-template-columns:1fr 1fr}}
+.qa button{display:flex;align-items:center;gap:12px;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;min-height:64px;box-shadow:var(--shadow);transition:border-color .15s,background .15s}
+.qa button:hover{border-color:var(--acc);background:var(--soft)}.qa b{display:block;font-weight:600}.qa small{color:var(--muted);font-size:12.5px}.qa .chip{flex:none}
 .kpis{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
 .kpi{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:2px;box-shadow:var(--shadow)}
 .kpi small{color:var(--muted);font-size:13.5px;margin-top:14px}.kpi b{font-size:28px;line-height:1.2;font-weight:650;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.kpi span{color:var(--muted);font-size:13px}
@@ -200,7 +204,7 @@ details.filt>summary{cursor:pointer;color:var(--brand);font-weight:500;min-heigh
  #mnav>button{flex:1;border:0;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;font-weight:500;color:var(--muted);min-height:52px;border-radius:12px;cursor:pointer}
  #mnav>button[aria-current="true"]{color:var(--brand);font-weight:600}#mnav svg.ic{width:21px;height:21px}
  main{padding:18px 14px 26px!important}.page{gap:16px}h1{font-size:23px!important}.lead{font-size:13.5px}
- .card{padding:16px;border-radius:14px}.kpis{grid-template-columns:1fr 1fr;gap:10px}.kpi{padding:14px}.kpi small{margin-top:10px;font-size:12.5px}.kpi b{font-size:19px}.kpi span{font-size:12px}
+ .card{padding:16px;border-radius:14px}.qa{grid-template-columns:1fr;gap:8px}.kpis{grid-template-columns:1fr 1fr;gap:10px}.kpi{padding:14px}.kpi small{margin-top:10px;font-size:12.5px}.kpi b{font-size:19px}.kpi span{font-size:12px}
  .g2,.pcards,.grid{grid-template-columns:1fr!important}.kpis .tile{padding:12px 14px}
  .form{grid-template-columns:1fr 1fr;gap:12px}.form label.f:only-child,.form label.f[style*="grid-column"]{grid-column:1/-1}
  .btn{min-height:44px}.btn.s{min-height:38px}label.f input,label.f select{min-height:44px;font-size:16px}
@@ -230,7 +234,7 @@ details.filt>summary{cursor:pointer;color:var(--brand);font-weight:500;min-heigh
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
 /* ---------- helpers ---------- */
-const APP_VERSION='2.1';
+const APP_VERSION='2.2';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
@@ -429,7 +433,8 @@ function donut(){const all=projects.flatMap(p=>p.units),tot=all.length,R=70,C=2*
  return `<div class="card"><div class="row sb"><h2>Plot status</h2><button class="btn s" onclick="go('plist')">Open projects</button></div><div class="donut"><svg viewBox="0 0 180 180" role="img" aria-label="Plot status across all projects">${arcs}<text x="90" y="88" text-anchor="middle" style="font:650 28px var(--disp);fill:var(--ink)">${tot}</text><text x="90" y="108" text-anchor="middle" style="font:13px var(--body);fill:var(--muted)">plots</text></svg><div class="legend">${segs.map(o=>`<div><span><i style="background:var(--d-${o.x})"></i>${o.x}</span><b>${o.n}</b></div>`).join('')}</div></div></div>`}
 V.dash=()=>{const all=projects.flatMap(p=>p.units),booked=sum(bookings.map(due)),col=sum(bookings.map(paidOf)),fu=followups(),ods=fu.filter(x=>x.r.st==='Overdue'),od=sum(ods.map(x=>x.r.due));
  const kpi=(i,l,v,sub,tone)=>`<div class="kpi"><div class="chip ${tone}">${ic(i)}</div><small>${l}</small><b>${v}</b><span>${sub}</span></div>`;
- return `<div class="row sb"><div><h1>Welcome back</h1><p class="lead">Where VIP stands today, ${fd(TODAY)}.</p></div><div class="row"><button class="btn" onclick="go('layout')">Block a plot</button><button class="btn p" onclick="newBk();go('booking')">New booking</button></div></div>
+ return `<div class="row sb"><div><h1>Welcome back</h1><p class="lead">Where VIP stands today, ${fd(TODAY)}.</p></div></div>
+ <div class="qa" role="group" aria-label="Quick actions">${[['user','Create client','New booking and client ID',"newBk();go('booking')"],['team','Add associate','New associate ID',"S.master='Associate';S.step=0;go('master')"],['in','Client receipt','Record a payment received',"S.vch.credits=0;S.vf={};go('credits')"],['out','Associate voucher','Pay commission or incentives',"S.vch.debits=0;S.vf={};go('debits')"],['globe','Associate to traveller voucher','Assign an associate to a travel bill',"S.vch.debits=1;S.vf={};go('debits')"],['map','Block a plot','Hold a plot for a customer',"go('layout')"]].map(a=>`<button onclick="${a[3]}"><span class="chip b">${ic(a[0])}</span><span><b>${a[1]}</b><small>${a[2]}</small></span></button>`).join('')}</div>
  <div class="kpis">${kpi('rupee','Collected',inr(col),Math.round(col/booked*100)+'% of '+inr(booked)+' booked','g')}${kpi('cal','Balance receivable',inr(booked-col),bookings.length+' active bookings','b')}${kpi('bell','Overdue',inr(od),ods.length+(ods.length===1?' instalment':' instalments')+' past due','r')}${kpi('map','Plots available',all.filter(u=>u.status==='Available').length,'of '+all.length+' across '+projects.length+' projects','')}</div>
  <div class="dgrid">${collChart()}${donut()}</div>
  <div class="dgrid"><div class="card"><div class="row sb"><h2>Payment follow-ups</h2><button class="btn s" onclick="go('remind')">View all</button></div><div>${fu.map(({b,r})=>`<div class="person">${avc(b.name)}<div><b>${esc(b.name)}</b><small>${esc(P(b.pid).name)} · unit ${b.unit} · ${r.label} · due ${fd(r.date)} · ${esc(A(b.seller).name)}</small></div><div class="amt">${inr(r.due)}<br>${pill(r.st)}</div></div>`).join('')||'<span style="color:var(--muted)">Nothing is due in the next 7 days.</span>'}</div></div>

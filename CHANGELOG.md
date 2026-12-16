@@ -3,6 +3,9 @@
 Every update to this demo is listed here with its version number.
 The current version is also shown at the bottom of every screen.
 
+## Version 2.2 - 16 Dec 2026
+- Dashboard quick actions: Create client, Add associate, Client receipt, Associate voucher, Associate to traveller voucher, Block a plot.
+
 ## Version 2.1 - 16 Dec 2026
 - The version number is shown at the bottom of every screen.
 - Added this changelog.
