@@ -3,7 +3,7 @@
 Clickable demo of the Vedam Infra Projects application. All names and figures are sample data.
 From Version 3.6 the data you enter is saved in your browser on that device, so it is still there after closing and reopening. It is not shared between devices or people. Use Settings > Rules > Reset to the sample data to start fresh.
 
-**Current version: 6.0** (see `CHANGELOG.md` for what changed in each version)
+**Current version: 6.1** (see `CHANGELOG.md` for what changed in each version)
 
 ## Files
 - `index.html` - the whole demo
@@ -28,3 +28,4 @@ From Version 3.6 the data you enter is saved in your browser on that device, so 
 
 - `index.html` and the logo images: the app.
 - `ocr/`: the text reader used to read plot numbers and sizes from layout drawings (Tesseract.js, Apache 2.0 licence). Keep this folder next to `index.html`.
+- `bonanza-goa.jpg`: the banner picture for the sample Year-end Bonanza. Keep it next to `index.html`.

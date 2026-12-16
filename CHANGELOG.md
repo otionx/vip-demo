@@ -3,6 +3,11 @@
 Every update to this demo is listed here with its version number.
 The current version is also shown at the bottom of every screen.
 
+## Version 6.1 - 17 Dec 2026
+- Directors and associates app, bonanza hero: the Year-end Bonanza now uses the supplied Goa banner artwork (`bonanza-goa.jpg`), blended into the top section, with the live progress bar, "0 of 5 done" line and "See my progress" button under it.
+- Minimal animations on the banner: a very slow zoom, twinkling string lights, a soft glow on the sunset, an occasional light sweep across the picture, the progress bar filling on load and a gentle pulse on the button. All of them switch off when the phone is set to reduce motion.
+- Office web app, Announcements > Bonanza: a banner image can be uploaded when starting a bonanza. Bonanzas without a banner keep the trophy design.
+
 ## Version 6.0 - 17 Dec 2026
 Directors and associates app, scrolling and transitions rebuilt after the reference video:
 - Collapsing top: the name, bell and profile row scrolls away with the page. The search bar and the icon tabs stay pinned at the top.
