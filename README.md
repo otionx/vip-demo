@@ -1,7 +1,7 @@
 # VIP application prototype (demo)
 
 Clickable demo of the Vedam Infra Projects application. All names and figures are sample data.
-Nothing is saved: the data resets every time the page is refreshed.
+From Version 3.6 the data you enter is saved in your browser on that device, so it is still there after closing and reopening. It is not shared between devices or people. Use Settings > Rules > Reset to the sample data to start fresh.
 
 **Current version: 3.6** (see `CHANGELOG.md` for what changed in each version)
 
