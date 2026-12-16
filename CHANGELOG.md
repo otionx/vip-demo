@@ -3,6 +3,9 @@
 Every update to this demo is listed here with its version number.
 The current version is also shown at the bottom of every screen.
 
+## Version 5.2 - 17 Dec 2026
+- Directors and associates app, home screen: the slim bar that appears at the top while scrolling is now the VIP lime green instead of dark blue, with the name in navy, a white bell button and a navy profile button.
+
 ## Version 5.1 - 16 Dec 2026
 - Directors and associates app, home screen top: Version 5.0 is undone and the Version 4.9 behaviour is restored. The large header scrolls away with the hero, and a slim dark blue bar with the name, bell and profile buttons slides in at the top while scrolling.
 
