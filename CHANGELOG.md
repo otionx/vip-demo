@@ -3,6 +3,13 @@
 Every update to this demo is listed here with its version number.
 The current version is also shown at the bottom of every screen.
 
+## Version 4.0 - 16 Dec 2026
+- Directors and associates app redesigned around a full dark hero that runs from the very top of the screen: name, bell and profile, a search bar for leads, a row of icon tabs (All, Calls, Visits, Payments, New) and the bonanza in the centre with the prize, days left, progress and a "See my progress" button.
+- Colours are now limited to the VIP navy, lime and white. The red, green and blue alert tiles are gone.
+- Below the hero: one banner with the number of follow-ups needing attention today, then Today's alerts as a balanced grid of three cards per row (initials, a small status label, name and time), then Projects.
+- The icon tabs filter the alert grid. Payment follow-ups are part of the same grid.
+- The header is dark on every screen of this app, and the bottom menu is now a white floating bar.
+
 ## Version 3.9 - 16 Dec 2026
 - Directors and associates app, home screen: the running bonanza is now the hero at the top, showing the prize, the target, days left and the person's own progress (their bookings and their team's). With more than one bonanza the hero swipes sideways.
 - Today's alerts are now a row of coloured tiles that swipe sideways: missed follow-ups (red), calls due today (green), site visits to confirm or happening today (blue) and new leads not called yet (navy). Tapping a tile opens that lead.
