@@ -3,6 +3,14 @@
 Every update to this demo is listed here with its version number.
 The current version is also shown at the bottom of every screen.
 
+## Version 3.7 - 16 Dec 2026
+- Directors and associates app, home screen: commission figures are removed from the front. Reminders come first (calls, missed follow-ups, site visits to confirm, payment follow-ups), with a project carousel at the bottom.
+- Header: a notification bell and a profile icon at the top right. The bell opens updates from VIP, bookings and site visits.
+- Bottom menu: Home, Projects, Leads, Team. "Customers" is renamed Leads and Earnings is moved into the profile.
+- Profile: the associate's details, My customers (the clients who booked through them, with paid and balance amounts and a call button), Earnings, and Sign out at the bottom.
+- Leads screen redesigned: four count tiles (Today, Missed, To call, Visits), interest filters that wrap instead of scrolling sideways, leads shown as cards grouped under Missed follow-ups, Today, To call, Site visit fixed, Coming up and Not interested, each with a call button.
+- Leads can be uploaded from an Excel or CSV sheet (Name and Mobile columns; Project, Source and Note optional). Repeated and invalid mobile numbers are left out and reported before the leads are added. A sample file can be downloaded.
+
 ## Version 3.6 - 16 Dec 2026
 - Saved data: everything entered (projects, clients and bookings, associates, receipts, vouchers, office staff, announcements, documents, customer follow-ups) is now saved in the browser and is still there after the page is closed and opened again. Before this, all entries were lost on closing.
 - The data is saved on that one browser and device only. It is not shared between people or devices; that needs the live server version. Uploaded layout drawings and photos are not kept.
