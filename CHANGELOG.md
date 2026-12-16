@@ -3,6 +3,14 @@
 Every update to this demo is listed here with its version number.
 The current version is also shown at the bottom of every screen.
 
+## Version 3.5 - 16 Dec 2026
+- Directors and associates app, new Customers tab (replaces Leads): each customer has a Call button, a WhatsApp button and a history of every call and note.
+- After a call the associate records what happened (Connected, No answer, Busy, Switched off, Wrong number), the customer's interest (Interested, 50-50, Not interested) and the feedback note.
+- Interested needs a site visit date and time. 50-50 needs a follow-up date and time. Not interested closes the customer with a reason, and can be reopened later. No answer suggests calling again in 2 hours.
+- Follow-up reminders: the home screen lists the day's calls and missed follow-ups, a WhatsApp summary is queued for the associate, and an alarm pops up 5 minutes before each follow-up with Call now, Remind in 5 min and Dismiss.
+- Site visit confirmation: one day before the visit the customer gets a WhatsApp message asking to confirm, and the associate marks Customer confirmed, changes the date, or cancels. After the visit the associate marks Visit done and records the feedback.
+- Also added: filters (To do today, Interested, 50-50, Site visits, Not interested, All), search by name or mobile, a check that stops the same mobile number being added twice, missed follow-up counts for team leaders in the Team tab, and a follow-up and site visit table for the office under Sales > Reminders.
+
 ## Version 3.4 - 16 Dec 2026
 - New project, extra charges by facing: for open plots and villas the extra charge per sq.yd (or sq.ft) is set separately for East facing, North facing, North-East corner, other corners and all other plots. Each plot is charged its facing rate multiplied by its own area. Changing a plot's facing or area recalculates its extra charge.
 - New project, Excel upload: the plot list can be uploaded as an Excel file (.xlsx, .xls) or CSV with Plot No, Area and Facing columns, and an optional Status column (Available or Mortgage). Any numbering is accepted (1, 2, 3 or A-101 or 45A). Repeated numbers, missing areas and unclear facings are reported before the project is created. A sample file can be downloaded.
