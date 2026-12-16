@@ -3,6 +3,13 @@
 Every update to this demo is listed here with its version number.
 The current version is also shown at the bottom of every screen.
 
+## Version 3.0 - 16 Dec 2026
+- Layout map controls: zoom in, zoom out, fit the whole layout and full screen buttons on the map. Drag to move around; Ctrl and scroll (or pinch on a trackpad) also zooms. Zoom goes up to 12 times for large layouts.
+- The map keeps its zoom and position after a plot is blocked, booked or released.
+- Large layouts: the drawing is now read at a higher resolution, so layouts with several hundred small plots work.
+- Coloured drawings: plot boundaries drawn in red, blue, green or magenta lines are now recognised, not only black lines.
+- Faster reading of large layouts, and odd misreads (a number with a stray letter) are dropped and flagged for checking.
+
 ## Version 2.9 - 16 Dec 2026
 - Automatic layout reading: when a layout image is uploaded, the app now reads it by itself. It finds each plot outline, reads the plot number and size printed on the drawing, and works out the facing from which side meets a road (corner plots get North East, South West and so on).
 - Mortgage plots are picked up from the drawing: plots that are hatched, shaded, marked M / MORTGAGE, or listed in a legend such as "Mortgage plots: 27 to 29" are set to Mortgage.
