@@ -230,6 +230,7 @@ details.filt>summary{cursor:pointer;color:var(--brand);font-weight:500;min-heigh
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
 /* ---------- helpers ---------- */
+const APP_VERSION='2.1';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
@@ -937,11 +938,11 @@ async function saveDoc(){const m=CUR;if(!m)return;try{const blob=m.tables?repPdf
 /* ---------- render ---------- */
 function render(){sweep();{const cb=S.role==='cust'&&(bookings.find(x=>x.id===S.cust)||bookings[0]);const nm=S.role==='admin'?'Office Admin':S.role==='assoc'?A(S.me).name:S.role==='join'?'New applicant':cb.name,rl=S.role==='admin'?'Main admin':S.role==='assoc'?A(S.me).role:S.role==='join'?'Joining form':'Customer';
  $('#whon').textContent=nm;$('#whor').textContent=rl;$('#av').textContent=nm.split(' ').map(w=>w[0]).slice(0,2).join('').toUpperCase();const nb=blocks().filter(x=>endingSoon(x.u)).length+followups().filter(x=>x.r.st==='Overdue').length+apps.filter(a=>a.status==='Submitted').length;$('#bellc').textContent=nb;$('#bellc').hidden=!nb;$('#bell').setAttribute('aria-label',nb+' reminders need attention')}$('#role').value=S.role;$('#gear').hidden=S.role!=='admin';$('#gear').classList.remove('on');const nav=$('#nav');
- if(S.role!=='admin'){nav.hidden=true;$('#mnav').hidden=true;$('#main').innerHTML=S.role==='join'?joinView():mobileView();return}
+ if(S.role!=='admin'){nav.hidden=true;$('#mnav').hidden=true;$('#main').innerHTML=(S.role==='join'?joinView():mobileView())+`<p class="foot" style="text-align:center">Version ${APP_VERSION} · Prototype · sample data</p>`;return}
  nav.hidden=false;const gs=navGroups(),cg=gs.find(g=>g.pages.some(p=>p[0]===S.view))||gs[0],tabs=cg.pages.filter(p=>p[0]!=='plist');
  $('#gear').classList.toggle('on',cg.name==='Settings');nav.innerHTML=gs.filter(g=>g.name!=='Settings').map(g=>`<button class="ng" aria-current="${g===cg}" onclick="goNav('${g.pages[0][0]}')">${g.name}</button>`).join('');
  $('#mnav').hidden=false;$('#mnav').innerHTML=gs.filter(g=>g.name!=='Settings').map(g=>`<button aria-current="${g===cg}" onclick="goNav('${g.pages[0][0]}')">${ic(GI[g.name])}${g.name}</button>`).join('');
- $('#main').innerHTML=`<div class="page">${tabs.length>1&&S.view!=='plist'?`<div class="subtabs">${tabs.map(p=>`<button ${S.view===p[0]?'aria-current="page"':''} onclick="goNav('${p[0]}')">${ic(p[2])}${p[1]}</button>`).join('')}</div>`:''}${V[S.view]()}</div><p class="foot">Prototype · all names and figures are sample data.</p>`;if(S.view==='v360')bind360();if(S.view==='layout'){if(L.sel&&!U(S.pid,L.sel))L.sel=null;lDraw();$('#ldet').innerHTML=lDetail();if(L.act==='block')lEnd()}if(S.view==='wa')$('#wprev').textContent=fillT()}
+ $('#main').innerHTML=`<div class="page">${tabs.length>1&&S.view!=='plist'?`<div class="subtabs">${tabs.map(p=>`<button ${S.view===p[0]?'aria-current="page"':''} onclick="goNav('${p[0]}')">${ic(p[2])}${p[1]}</button>`).join('')}</div>`:''}${V[S.view]()}</div><p class="foot">Version ${APP_VERSION} · Prototype · all names and figures are sample data.</p>`;if(S.view==='v360')bind360();if(S.view==='layout'){if(L.sel&&!U(S.pid,L.sel))L.sel=null;lDraw();$('#ldet').innerHTML=lDetail();if(L.act==='block')lEnd()}if(S.view==='wa')$('#wprev').textContent=fillT()}
 render();
 </script>
 </body>

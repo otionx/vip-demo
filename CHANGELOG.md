@@ -1,0 +1,21 @@
+# Changelog
+
+Every update to this demo is listed here with its version number.
+The current version is also shown at the bottom of every screen.
+
+## Version 2.1 - 16 Dec 2026
+- The version number is shown at the bottom of every screen.
+- Added this changelog.
+
+## Version 2.0 - 16 Dec 2026
+- Project ID is a dropdown everywhere.
+- Associate ID and Client ID are search fields: find by ID, name, mobile number or plot number.
+- Payment mode list on every receipt, voucher and booking: Cash, UPI, Cheque, Post-dated cheque, Bank transfer, Demand draft, Card.
+- Every date field opens a calendar.
+- Client receipt: Project ID first, then Client ID; payment particulars list only the unpaid EMIs, plus registration charges, late fee and other.
+- Printing for client receipts and all vouchers, with the receiver's signature line on vouchers.
+- Print button on every transaction row and on every report.
+- Gender dropdowns: Male, Female, Rather not say.
+
+## Version 1.0 - 15 Dec 2026
+- First demo upload.
