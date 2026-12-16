@@ -3,6 +3,10 @@
 Every update to this demo is listed here with its version number.
 The current version is also shown at the bottom of every screen.
 
+## Version 4.2 - 16 Dec 2026
+- Directors and associates app: the dark rounded block at the top of the inner screens (Projects, Leads, Team, Notifications, Profile) is replaced by a clean flat title bar: white, edge to edge, with the screen title, a one-line summary, and the bell and profile icons. Only the home screen keeps the dark hero.
+- Leads: the search bar, add button and count tiles are back on the light background under the title bar.
+
 ## Version 4.1 - 16 Dec 2026
 - Directors and associates app, top of the inner screens: each screen now shows its own title and a short summary (Leads: "5 leads, 1 missed"; Projects; My team; Notifications; Profile) instead of repeating the person's name.
 - Leads: the search bar, the add button and the four count tiles (Today, Missed, To call, Visits) now sit inside the dark top area, matching the home screen.
