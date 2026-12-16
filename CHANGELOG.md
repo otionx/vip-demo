@@ -3,6 +3,9 @@
 Every update to this demo is listed here with its version number.
 The current version is also shown at the bottom of every screen.
 
+## Version 5.5 - 17 Dec 2026
+- Directors and associates app, home screen: the top shade that appears while scrolling is now frosted glass in the page's own colour, instead of a lime or dark blue band. The content behind it is blurred and it fades out at the bottom, so it matches whatever is underneath, in light and dark theme. The name is in the normal text colour, the bell is a white circle and the profile button is lime.
+
 ## Version 5.4 - 17 Dec 2026
 - Directors and associates app, home screen: the fading shade at the top while scrolling is now dark blue (VIP navy) instead of lime, to match the rest of the app. The name is white, the bell is a translucent circle and the profile button is lime.
 
