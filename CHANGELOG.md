@@ -3,6 +3,9 @@
 Every update to this demo is listed here with its version number.
 The current version is also shown at the bottom of every screen.
 
+## Version 3.8 - 16 Dec 2026
+- Directors and associates app, profile: My customers and Earnings are now two options on the profile. Each opens its own screen with a Back to profile button, instead of being shown on the profile itself. Sign out stays at the bottom.
+
 ## Version 3.7 - 16 Dec 2026
 - Directors and associates app, home screen: commission figures are removed from the front. Reminders come first (calls, missed follow-ups, site visits to confirm, payment follow-ups), with a project carousel at the bottom.
 - Header: a notification bell and a profile icon at the top right. The bell opens updates from VIP, bookings and site visits.
