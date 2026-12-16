@@ -3,6 +3,9 @@
 Every update to this demo is listed here with its version number.
 The current version is also shown at the bottom of every screen.
 
+## Version 4.5 - 16 Dec 2026
+- Directors and associates app, home screen top: the header now has the same title style as the other screens (a small "VIP Associate" label, the name in large bold text, then the ID and date). When the page is scrolled down, the header stays as a rounded dark bar with a lime line and a soft shadow, and the content slides under its rounded corners, instead of a flat block with a hard edge.
+
 ## Version 4.4 - 16 Dec 2026
 - Mobile apps (directors and associates, customer, joining form): the scroll bar on the right side of the phone screen is removed. The screen still scrolls by swipe, mouse wheel or trackpad.
 
