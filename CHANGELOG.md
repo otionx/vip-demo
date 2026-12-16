@@ -3,6 +3,13 @@
 Every update to this demo is listed here with its version number.
 The current version is also shown at the bottom of every screen.
 
+## Version 6.4 - 17 Dec 2026
+- Directors and associates app, Goa bonanza banner: the title, the date line and the plane are no longer part of the picture. They were removed from the artwork (`bonanza-goa-bg.jpg` is the cleaned picture) and redrawn as live, animated elements.
+- Title: "Win a Goa trip for two" comes in word by word, and a light sweep passes through the lime words every few seconds.
+- Date line: "Book 5 units by 31 Dec 2026 · 17 days left" fades in after the title. It is now live text, so the days left count down by themselves, and that part pulses gently.
+- Plane: it flies along a curved path above the title, drawing its dotted trail behind it, then fades and repeats.
+- With reduce-motion on, the text and plane are shown still.
+
 ## Version 6.3 - 17 Dec 2026
 - Directors and associates app, Goa bonanza banner: the wave animation is rebuilt. The whole sea now moves, from the horizon down to the shore and behind the people, instead of only part of it. The water shifts in thin horizontal bands that are out of step with each other (more movement near the shore, less near the horizon), and soft light bands roll in toward the beach. The drawn foam lines are removed.
 - A mask picture (`bonanza-goa-sea.png`) marks exactly which part of the banner is water, so the people, island, loungers and text stay still.
