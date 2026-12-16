@@ -3,6 +3,11 @@
 Every update to this demo is listed here with its version number.
 The current version is also shown at the bottom of every screen.
 
+## Version 2.6 - 16 Dec 2026
+- Fixed: profiles created in Master data were not saved. Associates, office staff, travellers, landlords, investors and middlemen are now saved with an ID and listed under the form.
+- Master data forms keep what you typed when you move between tabs.
+- Debit and credit vouchers: Employee, Traveller, Landlord, Investor and Middleman are now search fields (by ID, name or mobile) instead of typed text. The office staff voucher fills in the designation.
+
 ## Version 2.5 - 16 Dec 2026
 - Apartments: floor-rise charge per sq.ft for each floor from a chosen floor upward, shown in every flat's rate and total.
 - Apartments: car parking sold separately per slot, chosen at booking and listed on the cost summary and client ledger. Parking earns no commission.
