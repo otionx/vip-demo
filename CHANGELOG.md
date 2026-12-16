@@ -3,6 +3,11 @@
 Every update to this demo is listed here with its version number.
 The current version is also shown at the bottom of every screen.
 
+## Version 2.3 - 16 Dec 2026
+- Announcements: the Managing Director can send an update to everyone, to directors and associates, to customers or to office staff, for all projects or one project. It shows in their app login and can also go on WhatsApp.
+- Uploading a project document notifies the directors, associates, office staff and customers of that project who are allowed to see it. Customers also see the document in their app.
+- Dashboard: "Send an update" button and an updates list for office staff.
+
 ## Version 2.2 - 16 Dec 2026
 - Dashboard quick actions: Create client, Add associate, Client receipt, Associate voucher, Associate to traveller voucher, Block a plot.
 
