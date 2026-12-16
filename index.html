@@ -884,8 +884,8 @@ function rlAssign(p){const o=rlOrder(p);p.real.regions.forEach(r=>{r.unit=null;r
 const FACES=['North','East','South','West'],FACE8=['North','East','South','West','North East','South East','South West','North West'];let OCRW=null,OCRFAIL=false;
 function rlBusy(t){L.busy=t;const m=$('#lmap');if(m&&t)m.innerHTML='<div class="rlbusy" role="status"><div class="rlspin"></div><b>'+esc(t)+'</b><span>A large layout takes up to a minute.</span></div>'}
 async function rlWorker(){if(OCRW)return OCRW;if(OCRFAIL||!/^https?:$/.test(location.protocol))throw new Error('reader not available');const base=new URL('ocr/',location.href).href;
- try{if(!window.Tesseract)await new Promise((ok,no)=>{const x=document.createElement('script');x.src=base+'tesseract.min.js';x.onload=ok;x.onerror=()=>no(new Error('load'));document.head.appendChild(x)});
-  const w=await Promise.race([Tesseract.createWorker('eng',1,{workerPath:base+'worker.min.js',corePath:base+'tesseract-core-lstm.wasm.js',langPath:base,workerBlobURL:false,gzip:true,cacheMethod:'none',errorHandler:()=>{}}),new Promise((_,no)=>setTimeout(()=>no(new Error('timeout')),60000))]);
+ try{const ld=u=>new Promise((ok,no)=>{const x=document.createElement('script');x.src=base+u;x.onload=ok;x.onerror=()=>no(new Error('load'));document.head.appendChild(x)});if(!window.Tesseract)await ld('tesseract.min.js');if(!window.VIP_ENG)await ld('eng-data.js');const bin=atob(window.VIP_ENG),data=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)data[i]=bin.charCodeAt(i);
+  const w=await Promise.race([Tesseract.createWorker([{code:'eng',data}],1,{workerPath:base+'worker.min.js',corePath:base+'tesseract-core-lstm.wasm.js',workerBlobURL:false,gzip:true,cacheMethod:'none',errorHandler:()=>{}}),new Promise((_,no)=>setTimeout(()=>no(new Error('timeout')),60000))]);
   await w.setParameters({tessedit_pageseg_mode:'11'});OCRW=w;return w}catch(e){OCRFAIL=true;throw e}}
 const rlTok=t=>String(t||'').toUpperCase().replace(/[^A-Z0-9.\-'"\/]/g,'');
 function rlParse(tok){tok=tok.slice().sort((a,b)=>Math.abs(a.cy-b.cy)>Math.max(a.h,b.h)*.6?a.cy-b.cy:a.cx-b.cx);let area=null,ai=-1;
