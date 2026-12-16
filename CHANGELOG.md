@@ -3,6 +3,12 @@
 Every update to this demo is listed here with its version number.
 The current version is also shown at the bottom of every screen.
 
+## Version 2.4 - 16 Dec 2026
+- New project now works: create open plots, villas or apartment projects with price, extra charges, units and commission.
+- Apartments are set up by blocks, floors and flats per floor, numbered by floor (101, 201) with the block letter when there is more than one block (B-304).
+- The layout is drawn for any project size; apartments show each block floor by floor.
+- A new project is ready at once for blocking, bookings, receipts, commission, documents and the mobile apps.
+
 ## Version 2.3 - 16 Dec 2026
 - Announcements: the Managing Director can send an update to everyone, to directors and associates, to customers or to office staff, for all projects or one project. It shows in their app login and can also go on WhatsApp.
 - Uploading a project document notifies the directors, associates, office staff and customers of that project who are allowed to see it. Customers also see the document in their app.
