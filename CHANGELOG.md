@@ -3,6 +3,13 @@
 Every update to this demo is listed here with its version number.
 The current version is also shown at the bottom of every screen.
 
+## Version 2.7 - 16 Dec 2026
+- Real layout drawings: upload a project's own layout as an image (JPG or PNG) on the Plot layout screen. Plot outlines are detected from the boundary lines on the drawing.
+- Detected outlines are numbered left to right, top to bottom. "Map plot numbers" lets you correct a number, remove an outline that is not a plot (a park, a tank) and add a plot that was missed by clicking inside it.
+- The real drawing shows every plot in its live status colour. Select a plot on it to block, release, book, mark sold or cancel, exactly as before. The colour changes on the drawing at once.
+- Associates see the same real layout in their app. Switch between "Real layout" and "Standard drawing" at any time.
+- "Try a sample drawing" shows the feature without a file.
+
 ## Version 2.6 - 16 Dec 2026
 - Fixed: profiles created in Master data were not saved. Associates, office staff, travellers, landlords, investors and middlemen are now saved with an ID and listed under the form.
 - Master data forms keep what you typed when you move between tabs.
