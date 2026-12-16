@@ -3,6 +3,14 @@
 Every update to this demo is listed here with its version number.
 The current version is also shown at the bottom of every screen.
 
+## Version 2.9 - 16 Dec 2026
+- Automatic layout reading: when a layout image is uploaded, the app now reads it by itself. It finds each plot outline, reads the plot number and size printed on the drawing, and works out the facing from which side meets a road (corner plots get North East, South West and so on).
+- Mortgage plots are picked up from the drawing: plots that are hatched, shaded, marked M / MORTGAGE, or listed in a legend such as "Mortgage plots: 27 to 29" are set to Mortgage.
+- Plots on the drawing that are not in the project are added automatically. New project has a "Read the plots from the layout drawing" option, so plots no longer have to be typed in first.
+- Numbers hidden by hatching are worked out from the plots beside them. Enclosed areas that are not plots (a tank, a park) are left out.
+- "Check or correct" replaces manual mapping: the reading is shown on the drawing, and only wrong items need changing (number, facing, area, mortgage, north direction).
+- The text reader is bundled in the `ocr` folder and runs in the browser. Nothing is sent to an outside service.
+
 ## Version 2.8 - 16 Dec 2026
 - Plot layout: the "Upload layout image" and "Try a sample drawing" buttons now sit above the layout map, so they are seen without scrolling.
 

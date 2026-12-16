@@ -3,7 +3,7 @@
 Clickable demo of the Vedam Infra Projects application. All names and figures are sample data.
 Nothing is saved: the data resets every time the page is refreshed.
 
-**Current version: 2.8** (see `CHANGELOG.md` for what changed in each version)
+**Current version: 2.9** (see `CHANGELOG.md` for what changed in each version)
 
 ## Files
 - `index.html` - the whole demo
@@ -23,3 +23,8 @@ Nothing is saved: the data resets every time the page is refreshed.
   the customer app and the joining form.
 - Do not enter real Aadhaar, PAN or bank numbers. Use made-up values.
 - Receipts: the Print button opens the printer dialog, and "Save as PDF" downloads the receipt.
+
+## Files
+
+- `index.html` and the logo images: the app.
+- `ocr/`: the text reader used to read plot numbers and sizes from layout drawings (Tesseract.js, Apache 2.0 licence). Keep this folder next to `index.html`.
