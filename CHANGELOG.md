@@ -3,6 +3,9 @@
 Every update to this demo is listed here with its version number.
 The current version is also shown at the bottom of every screen.
 
+## Version 2.8 - 16 Dec 2026
+- Plot layout: the "Upload layout image" and "Try a sample drawing" buttons now sit above the layout map, so they are seen without scrolling.
+
 ## Version 2.7 - 16 Dec 2026
 - Real layout drawings: upload a project's own layout as an image (JPG or PNG) on the Plot layout screen. Plot outlines are detected from the boundary lines on the drawing.
 - Detected outlines are numbered left to right, top to bottom. "Map plot numbers" lets you correct a number, remove an outline that is not a plot (a park, a tank) and add a plot that was missed by clicking inside it.
