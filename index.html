@@ -237,7 +237,7 @@ details.filt>summary{cursor:pointer;color:var(--brand);font-weight:500;min-heigh
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
 /* ---------- helpers ---------- */
-const APP_VERSION='3.1';
+const APP_VERSION='3.2';
 const ur=(p,u)=>u.rate||p.rate+(u.rise||0);
 const uq=n=>typeof n==='number'?n:"'"+String(n).replace(/[^\w-]/g,'')+"'",uv=v=>/^\d+$/.test(v)?+v:v,UW=p=>p.type==='Apartments'?'Flat':p.type==='Villas'?'Villa':'Plot';function nop(){}
 const $=s=>document.querySelector(s);
@@ -1045,7 +1045,7 @@ V.notify=()=>{const t=S.nt||(S.nt={aud:'all',pid:'',title:'',body:'',wa:false});
  <div class="row"><button class="btn p" onclick="ntSend()">${ic('bell')}Send update</button></div>
  <p class="lead" style="margin:0">Only the Managing Director login can send updates.</p></div>
  <div class="card"><h2>How it will appear</h2><div id="ntOut" style="display:flex;flex-direction:column;gap:14px">${ntPrev()}</div></div></div>
- <div class="card"><h2>Sent updates and document alerts</h2>${table(['Date','Type','Title','Sent to','Project','Reached'],notices.map(n=>[fd(n.when),n.kind==='doc'?pill('Document').replace('class="pill "','class="pill b"'):pill('Update').replace('class="pill "','class="pill g"'),`<span style="white-space:normal"><b style="font-weight:600">${esc(n.title)}</b><br><span style="color:var(--muted)">${esc(n.body)}</span></span>`,audText(n.aud),n.pid?esc(P(n.pid).name):'All projects',`<span style="white-space:normal">${reachText(n.aud,n.pid)}</span>`]))}</div>`};
+ <div class="card"><h2>Sent updates and document alerts</h2>${table(['Date','Type','Title','Sent to','Reached'],notices.map(n=>[fd(n.when),n.kind==='doc'?pill('Document').replace('class="pill "','class="pill b"'):pill('Update').replace('class="pill "','class="pill g"'),`<span style="white-space:normal"><b style="font-weight:600">${esc(n.title)}</b><br><span style="color:var(--muted)">${esc(n.body)}</span></span>`,audText(n.aud),`<span style="white-space:normal">${reachText(n.aud,n.pid)}</span>`]))}</div>`};
 
 /* ---------- joining ---------- */
 const staff=[{id:'S1',eid:'EMP001',name:'Office Admin',role:'Main admin',mobile:'94000 00001'},{id:'S2',eid:'EMP002',name:'Suresh B',role:'HR executive',mobile:'94000 00002'},{id:'S3',eid:'EMP003',name:'Priya K',role:'Accountant',mobile:'94000 00003'}];

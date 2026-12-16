@@ -3,6 +3,9 @@
 Every update to this demo is listed here with its version number.
 The current version is also shown at the bottom of every screen.
 
+## Version 3.2 - 16 Dec 2026
+- Announcements: the Project column is removed from the "Sent updates and document alerts" table.
+
 ## Version 3.1 - 16 Dec 2026
 - Announcements: the Project ID field is removed from the "New update" form. An update goes to everyone in the chosen group.
 
