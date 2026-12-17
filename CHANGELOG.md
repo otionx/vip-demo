@@ -3,6 +3,15 @@
 Every update to this demo is listed here with its version number.
 The current version is also shown at the bottom of every screen.
 
+## Version 7.3 - 17 Dec 2026
+(Version 7.2 is waiting in a draft pull request and is not live yet, so this update is numbered 7.3.)
+- Office web app, bell: clicking the bell no longer jumps to the Reminders screen. It opens a Notifications panel under the bell, listing what needs attention, most urgent first: overdue instalments, cheques to deposit, plot blocks about to end, missed follow-ups, site visits not confirmed, new joining requests, registration deadlines and birthdays.
+- Each notification opens the place where it is dealt with: a payment opens that line in Reminders, a block opens the plot in the layout, a joining request opens that request. The red number on the bell now counts only new notifications and clears once they have been seen. "Mark all as read", "Open Reminders" and "Announcements" are in the panel. It closes with a click outside or the Esc key.
+- The bell in the top bar is shown only in the Office web app. The associate app keeps its own bell.
+- Reminders screen, rearranged: five summary tiles at the top (overdue payments, due in 7 days, cheques to deposit, blocks ending in 24 hours, follow-ups missed), then one tab per kind of reminder instead of six cramped tables side by side: To do, Payments, Cheques, Registrations, Plot blocks, Follow-ups and visits, Birthdays. Each tab shows one full-width table.
+- To do tab: one list of everything that needs action, split into "Needs action now" and "Coming up this week", with the action buttons on each line: Collect payment (opens the client receipt with the client, instalment and amount filled in), Send reminder (queues the WhatsApp reminder to the customer and the associate and marks the line "Reminder sent today"), Call, Open plot, Remind the associate, Review, Cleared / Bounced.
+- Registrations are sorted by the nearest deadline and show the time left. Follow-ups show missed ones first.
+
 ## Version 7.1 - 17 Dec 2026
 - Follow-up alarm, 5 minutes before the time: the pop-up now appears over whatever screen of the app is open, checks again every time the app is opened or brought back to the front, rings three times, and flashes the browser tab title until it is answered.
 - If the follow-up time passed while the app was in the background, the pop-up appears as soon as the app is opened again ("Follow-up was due at 11:07"), for up to an hour afterwards.
