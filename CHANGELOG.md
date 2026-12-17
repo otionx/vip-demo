@@ -3,7 +3,7 @@
 Every update to this demo is listed here with its version number.
 The current version is also shown at the bottom of every screen.
 
-## Version 7.2 - 17 Dec 2026
+## Version 7.5 - 17 Dec 2026
 Layout drawing: plot sizes and prices
 - Fixed: a size printed in square feet on a drawing was saved as if it were square yards (and the other way round), so the plot price and extra charges came out nine times too high or too low. The app now keeps what was printed (the text, the number and the unit) and converts it to the project's unit once, using 1 sq.yd = 9 sq.ft. In a square-yard project, a plot printed as "100 SY" and the same plot printed as "900 SFT" both save as 100 sq.yd.
 - Units recognised: SY, SYD, SQ.YD, SQ YD, SQ.YDS, SQ YARDS, S.Y, GAJ for square yards; SFT, SQFT, SQ.FT, SQ FT, SQ FEET, S.F, SF for square feet. The number and unit can be joined ("100SY") or separate ("900 SFT"). "SQ" by itself is not treated as a unit.
@@ -14,7 +14,9 @@ Layout drawing: plot sizes and prices
 - Check the reading shows, for each plot, the size on the drawing and the size it was saved as, with the base price and extra charges, a list of the sizes waiting for review, and a table of every size read.
 - Blocked, booked, sold, registered and mortgage plots are not changed by a drawing: not the area, the facing or the price.
 - Reading the same drawing again gives the same result. It no longer removes and re-creates plots.
-- Plots that an older version added from a drawing have no record of the unit. They are marked "Area not verified" in the plot details, their areas, bookings and receipts are not changed, and a new block or booking waits until the area is confirmed with Edit details.
+- Plots that an older version added from a drawing have no record of the unit. They are marked "Area not verified" in the plot details, their areas, bookings and receipts are not changed, and a new block or booking waits until the area is confirmed with Confirm area.
+- Plot layout, plot details: a new Confirm area action is the only place, apart from the layout review, where a plot's area is set or verified. It starts empty, needs both the size and the unit, shows the saved area, base price and extra charges before saving, and unlocks only that plot. It is offered only for an available plot that is not blocked.
+- Plot layout, Edit details: now changes Facing and Block only. The area field is removed. Saving it does not change the area, the recorded source, or the not-verified mark, and it does not change the price of a plot that is not verified, blocked, booked, sold, registered or under mortgage. For a verified, available plot the extra charge still follows the facing, as before.
 
 Join VIP: sample only on this public demo
 - The joining form shows "Demo only. Use sample information. Nothing is sent to VIP." before starting and on every step.
@@ -22,9 +24,22 @@ Join VIP: sample only on this public demo
 - The end screen reads "Sample application completed. Nothing was sent to VIP." The entry in Joining requests and the WhatsApp log lines for it are labelled Simulated. No message is sent or opened.
 - Office app, Joining requests: the reason for sending back or rejecting is chosen from a list instead of typed.
 - Saved data: for joining applications the browser now keeps only the application number, which sample it is, and its status, handler and history codes. Joining applications saved by older versions are rebuilt as samples when the app opens: the typed name, mobile, Aadhaar, PAN, bank, nominee, typed reason and the WhatsApp log lines for them are removed, and an associate that was created by approving one is renamed to the sample. Other saved data is not touched.
+- Brought up to date with Versions 7.3 and 7.4 (bell panel and Reminders layout, unchanged). A joining request in the bell and in Reminders is labelled as a simulated sample.
 
 Tests
 - `tests/` is new: `parser.test.js` (code tests) and `browser_test.py` (browser tests with real text reading on drawings made by `make_layouts.py`). See `tests/README.md`.
+## Version 7.4 - 17 Dec 2026
+- Office web app, Reminders, To do tab: the two lists now sit side by side in two columns instead of one below the other. "Needs action now" is on the left and "Coming up this week" is on the right, so both are visible without scrolling. Each line shows the detail first and its action buttons underneath.
+- On a tablet or phone the two columns stack one below the other.
+
+## Version 7.3 - 17 Dec 2026
+(The layout area and Join VIP changes that were being prepared as Version 7.2 are released as Version 7.5.)
+- Office web app, bell: clicking the bell no longer jumps to the Reminders screen. It opens a Notifications panel under the bell, listing what needs attention, most urgent first: overdue instalments, cheques to deposit, plot blocks about to end, missed follow-ups, site visits not confirmed, new joining requests, registration deadlines and birthdays.
+- Each notification opens the place where it is dealt with: a payment opens that line in Reminders, a block opens the plot in the layout, a joining request opens that request. The red number on the bell now counts only new notifications and clears once they have been seen. "Mark all as read", "Open Reminders" and "Announcements" are in the panel. It closes with a click outside or the Esc key.
+- The bell in the top bar is shown only in the Office web app. The associate app keeps its own bell.
+- Reminders screen, rearranged: five summary tiles at the top (overdue payments, due in 7 days, cheques to deposit, blocks ending in 24 hours, follow-ups missed), then one tab per kind of reminder instead of six cramped tables side by side: To do, Payments, Cheques, Registrations, Plot blocks, Follow-ups and visits, Birthdays. Each tab shows one full-width table.
+- To do tab: one list of everything that needs action, split into "Needs action now" and "Coming up this week", with the action buttons on each line: Collect payment (opens the client receipt with the client, instalment and amount filled in), Send reminder (queues the WhatsApp reminder to the customer and the associate and marks the line "Reminder sent today"), Call, Open plot, Remind the associate, Review, Cleared / Bounced.
+- Registrations are sorted by the nearest deadline and show the time left. Follow-ups show missed ones first.
 
 ## Version 7.1 - 17 Dec 2026
 - Follow-up alarm, 5 minutes before the time: the pop-up now appears over whatever screen of the app is open, checks again every time the app is opened or brought back to the front, rings three times, and flashes the browser tab title until it is answered.

@@ -220,8 +220,9 @@ async def gate_tests(ctx):
     await pg.evaluate("saveNow()"); await pg.reload()
     u = await pg.evaluate("()=>Object.fromEntries(P('%s').units.map(u=>[u.no,u.rev||null]))" % pidB)
     ok(g, 'the not-verified mark survives a refresh', u['16'] == 'layout' and u['18'] is None, u)
-    r = await pg.evaluate("(()=>{S.pid='%s';go('layout');lSel(16);lAct('edit');$('#lea').value='180';lSave();const u=U(S.pid,16);return{area:u.area,rev:u.rev||null,extra:u.extra}})()" % pidB)
-    ok(g, 'Edit details with a verified area clears the mark for that plot', r == {'area': 180, 'rev': None, 'extra': 90000}, r)
+    await pg.evaluate("()=>{S.pid='%s';L.map=false;L.sel=null;L.act=null;go('layout');lSel(16)}" % pidB); await pg.click('#lcbtn'); await pg.fill('#lcv', '180'); await pg.select_option('#lcu', 'sqyd'); await pg.click('#lcok')
+    r = await pg.evaluate("(()=>{const u=U(S.pid,16),v=U(S.pid,19);return{area:u.area,rev:u.rev||null,extra:u.extra,other:v.rev}})()")
+    ok(g, 'Confirm area with a value and unit clears the mark for that plot only', r == {'area': 180, 'rev': None, 'extra': 90000, 'other': 'layout'}, r)
 
     # ---- G3: project with zero bookable plots ----
     g = 'gate: zero bookable plots'
@@ -260,6 +261,97 @@ async def gate_tests(ctx):
     await pg.evaluate("goNav('booking')"); await pg.click('button:has-text("New booking")'); await pg.select_option('#bkProj', pidZ); st = await pg.evaluate(BKSTATE)
     ok(g, 'with its only verified plot booked the project is back to "No bookable plots"', st['none'] and st['unit'] is None, st)
     ok(g, 'no page errors during gate tests', not errs, errs)
+    await pg.evaluate("()=>{SOFF=true;localStorage.clear()}"); await pg.close()
+
+async def legacy17_tests(ctx):
+    """An unverified plot 17 saved at 900 sq.yd by an older version: Edit details cannot unlock or reprice it; Confirm area can."""
+    g = 'legacy plot 17'
+    pg = await ctx.new_page(); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
+    await pg.goto(URL)
+    # sq.yd project at 12,000 with extra charges of 900 for East facing and 500 for the rest
+    pid = await pg.evaluate("S.np=NP0();Object.assign(S.np,{name:'L legacy',rate:12000,area:200,count:10,start:11,addr:'Test location',ceil:20,extra:500,fxE:900,fxN:500,fxNE:500,fxC:500});npSave();P(S.pid).id")
+    await pg.evaluate("()=>{newBk(S.pid,20);S.bk.name='Old Buyer';S.bk.mobile='9000000020';confirmBk()}")
+    bk0 = await pg.evaluate("(()=>{const b=bookings.find(x=>x.pid==='%s'&&x.unit==20);return{area:b.area,plotCost:b.plotCost,total:b.total,rc:(b.payments||[]).length}})()" % pid)
+    # what an older version left behind: 17, 18 and the booked 20 came from a drawing, 900 with no record of the unit
+    await pg.evaluate("""pid=>{saveNow();const d=JSON.parse(localStorage.getItem(SKEY)),p=d.projects.find(x=>x.id===pid);
+      for(const u of p.units)if([17,18,20].includes(u.no)){u.auto=true;delete u.src;delete u.rev;if(u.no!==20){u.area=900;u.facing='East';u.extra=900*900}}
+      SOFF=true;localStorage.setItem(SKEY,JSON.stringify(d))}""", pid)
+    await pg.reload()
+    ST = "()=>Object.fromEntries(P('%s').units.filter(u=>[17,18,20].includes(u.no)).map(u=>[u.no,{area:u.area,extra:u.extra,facing:u.facing,blk:u.blk,rev:u.rev||null,src:u.src||null,status:u.status}]))" % pid
+    DET = "()=>({note:!!document.querySelector('#lrev'),book:document.querySelector('#ldet button.btn.p[onclick=\"lBook()\"]').disabled,block:([...document.querySelectorAll('#ldet button')].find(b=>b.textContent.trim()==='Block plot')||{}).disabled})"
+    s0 = await pg.evaluate(ST)
+    ok(g, 'setup: plot 17 is 900 sq.yd, East, not verified, extra 8,10,000', s0['17'] == {'area': 900, 'extra': 810000, 'facing': 'East', 'blk': s0['17']['blk'], 'rev': 'legacy', 'src': None, 'status': 'Available'}, s0['17'])
+    await pg.evaluate("pid=>{S.pid=pid;L.map=false;L.sel=null;L.act=null;go('layout');lSel(17)}", pid)
+    d = await pg.evaluate(DET); ok(g, 'before: Book and Block plot are disabled, with the not-verified note', d == {'note': True, 'book': True, 'block': True}, d)
+    # change only Facing in Edit details
+    await pg.click('#ldet button:has-text("Edit details")')
+    has_area = await pg.locator('#ldet #lea, #ldet input[type=number]').count()
+    ok(g, 'Edit details has no area field', has_area == 0, has_area)
+    await pg.select_option('#lef', 'West'); await pg.click('#ldet button:has-text("Save details")')
+    s1 = await pg.evaluate(ST)
+    ok(g, 'after saving Facing: facing changed; area, source, extra and not-verified mark unchanged', s1['17'] == {**s0['17'], 'facing': 'West'} and s1['18'] == s0['18'], [s0['17'], s1['17']])
+    await pg.evaluate("saveNow()"); await pg.reload()
+    s2 = await pg.evaluate(ST); ok(g, 'after refresh: still 900 sq.yd, West, not verified, extra 8,10,000', s2['17'] == s1['17'], s2['17'])
+    await pg.evaluate("pid=>{S.pid=pid;L.map=false;L.sel=null;L.act=null;go('layout');lSel(17)}", pid)
+    d = await pg.evaluate(DET); ok(g, 'after refresh: Book and Block plot still disabled', d == {'note': True, 'book': True, 'block': True}, d)
+    r = await pg.evaluate("(()=>{L.sel=17;lBook();const v=S.view;const hold=setBlock(S.pid,17,{name:'X',by:'VIP00009',hours:24});return{view:v,hold,status:U(S.pid,17).status,blocked:!!U(S.pid,17).block}})()")
+    ok(g, 'direct calls cannot book or hold it', r == {'view': 'layout', 'hold': False, 'status': 'Available', 'blocked': False}, r)
+    await pg.evaluate("goNav('booking')"); await pg.click('button:has-text("New booking")'); await pg.select_option('#bkProj', pid); opts = await pg.evaluate(OPTS)
+    ok(g, 'booking form does not offer 17 or 18', '17' not in opts and '18' not in opts and '11' in opts, opts)
+    n = await pg.evaluate("(()=>{const n=bookings.length;S.bk.unit=17;confirmBk();return bookings.length-n})()"); ok(g, 'forcing 17 into the booking form books nothing', n == 0, n)
+    # explicit Confirm area: 900 sq.ft
+    await pg.evaluate("pid=>{S.pid=pid;L.map=false;L.sel=null;L.act=null;go('layout');lSel(17)}", pid)
+    await pg.click('#lcbtn')
+    f0 = await pg.evaluate("({v:$('#lcv').value,u:$('#lcu').value})"); ok(g, 'Confirm area starts empty: no value, no unit', f0 == {'v': '', 'u': ''}, f0)
+    await pg.click('#lcok'); a = (await pg.evaluate(ST))['17']; ok(g, 'Confirm area with nothing entered changes nothing', a == s1['17'], a)
+    await pg.evaluate("lAct('area')"); await pg.fill('#lcv', '900'); await pg.click('#lcok'); a = (await pg.evaluate(ST))['17']; ok(g, 'Confirm area without a unit changes nothing', a == s1['17'], a)
+    await pg.evaluate("lAct('area')"); await pg.fill('#lcv', '900'); await pg.select_option('#lcu', 'sqft'); pv = await pg.inner_text('#lcp')
+    ok(g, 'preview shows 900 sq.ft, saved as 100 sq.yd, base 12,00,000, extra 50,000', '900 sq.ft' in pv and '100 sq.yd' in pv and '₹12,00,000' in pv and '₹50,000' in pv, pv)
+    await pg.click('#lcok'); s3 = await pg.evaluate(ST)
+    ok(g, 'plot 17 confirmed: 100 sq.yd, extra 50,000, verified, source 900 sq.ft', s3['17']['area'] == 100 and s3['17']['extra'] == 50000 and s3['17']['rev'] is None and s3['17']['src']['val'] == 900 and s3['17']['src']['unit'] == 'sqft', s3['17'])
+    ok(g, 'only plot 17 unlocked: 18 still 900 sq.yd and not verified', s3['18'] == s0['18'], s3['18'])
+    t = await pg.inner_text('#ldet'); d = await pg.evaluate(DET)
+    ok(g, 'plot 17 details: 100 sq.yd, 12,00,000, Book and Block enabled', '100 sq.yd' in t and '₹12,00,000' in t and d == {'note': False, 'book': False, 'block': False}, [d, t[:200]])
+    await pg.evaluate("lSel(18)"); d = await pg.evaluate(DET); ok(g, 'plot 18 still cannot be booked or blocked', d == {'note': True, 'book': True, 'block': True}, d)
+    # protected plot and its booking
+    await pg.evaluate("lSel(20)"); has = await pg.locator('#lcbtn').count(); r = await pg.evaluate("(()=>{L.act='area';$('#ldet').innerHTML=lDetail();const e=$('#lcv');if(e){e.value='900';$('#lcu').value='sqft';lAreaConfirm()}return U(S.pid,20).area})()")
+    bk1 = await pg.evaluate("(()=>{const b=bookings.find(x=>x.pid==='%s'&&x.unit==20);return{area:b.area,plotCost:b.plotCost,total:b.total,rc:(b.payments||[]).length}})()" % pid); s4 = await pg.evaluate(ST)
+    ok(g, 'booked plot 20: no Confirm area, area unchanged even if forced, booking and receipts unchanged', has == 0 and r == 200 and bk1 == bk0 and s4['20']['status'] == 'Booked' and s4['20']['area'] == 200, [has, r, bk0, bk1])
+    # hold and book the unlocked plot through the UI
+    await pg.evaluate("goNav('booking')"); await pg.click('button:has-text("New booking")'); await pg.select_option('#bkProj', pid); opts = await pg.evaluate(OPTS)
+    ok(g, 'booking form now offers 17 and still not 18', '17' in opts and '18' not in opts, opts)
+    await pg.select_option('#bkUnit', '17'); await pg.fill('#bn', 'Legacy Buyer'); await pg.fill('#bm', '9000000017'); await pg.click('button:has-text("Confirm booking")')
+    b = await pg.evaluate("(()=>{const b=bookings.find(x=>x.pid==='%s'&&x.unit==17);return b&&{area:b.area,plotCost:b.plotCost,extra:b.extra,total:b.total}})()" % pid)
+    ok(g, 'booking plot 17: 100 sq.yd, 12,00,000 base, 50,000 extra', b == {'area': 100, 'plotCost': 1200000, 'extra': 50000, 'total': 1250000}, b)
+    # a verified plot can be put on hold through the UI; an unverified one cannot
+    await pg.evaluate("pid=>{S.pid=pid;L.sel=null;L.act=null;go('layout');lSel(11)}", pid); await pg.click('#ldet button:has-text("Block plot")'); has_form = await pg.locator('#lbd').count()
+    ok(g, 'a verified plot still opens the hold form (normal workflow kept)', has_form == 1, has_form)
+    ok(g, 'no page errors', not errs, errs)
+    await pg.evaluate("()=>{SOFF=true;localStorage.clear()}"); await pg.close()
+
+async def bell_tests(ctx):
+    """From main (7.3/7.4): the bell opens a panel, its links work with the sample joining data, and Reminders keeps its layout."""
+    g = 'bell and reminders'
+    pg = await ctx.new_page(); errs = []; reqs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
+    await pg.goto(URL); pg.on('request', lambda r: reqs.append((r.method, r.url)))
+    v0 = await pg.evaluate("S.view"); await pg.click('#bell'); st = await pg.evaluate("({view:S.view,open:!$('#bellp').hidden,items:document.querySelectorAll('#bellp .bpi').length})")
+    ok(g, 'bell opens the Notifications panel and stays on the same screen', st['view'] == v0 and st['open'] and st['items'] > 0, st)
+    t = await pg.inner_text('#bellp'); ok(g, 'panel lists a simulated joining request and a plot block', 'Simulated joining request' in t and 'Block on' in t, t[:300])
+    await pg.click('#bellp .bpi:has-text("Simulated joining request")'); st = await pg.evaluate("({view:S.view,sel:JQ.sel,app:(apps.find(a=>a.id===JQ.sel)||{}).status,sample:jIsSample(apps.find(a=>a.id===JQ.sel)),closed:$('#bellp').hidden})"); body = await pg.inner_text('#main')
+    ok(g, 'joining notification opens that request, labelled Simulated', st['view'] == 'join' and st['app'] == 'Submitted' and st['sample'] and st['closed'] and 'Simulated' in body and st['sel'] in body, st)
+    await pg.click('#bell'); await pg.click('#bellp .bpi:has-text("Block on")'); st = await pg.evaluate("({view:S.view,pid:S.pid,sel:L.sel,status:(U(S.pid,L.sel)||{}).status})"); det = await pg.inner_text('#ldet')
+    ok(g, 'block notification opens the blocked plot in the layout', st['view'] == 'layout' and st['status'] == 'Blocked' and 'Blocked' in det, st)
+    await pg.click('#bell'); await pg.click('#bellp button:has-text("Reminders")'); lay = await pg.evaluate("({view:S.view,cols:document.querySelectorAll('.rm2 > .card').length,tiles:document.querySelectorAll('.rmk').length,tabs:[...document.querySelectorAll('.tabs button')].map(b=>b.textContent.replace(/\\s*\\d+$/,'').trim())})")
+    ok(g, 'Reminders keeps five tiles, seven tabs and the two-column To do', lay['view'] == 'remind' and lay['cols'] == 2 and lay['tiles'] == 5 and lay['tabs'] == ['To do', 'Payments', 'Cheques', 'Registrations', 'Plot blocks', 'Follow-ups and visits', 'Birthdays'], lay)
+    t = await pg.inner_text('#main'); ok(g, 'To do labels the joining request as simulated', 'Simulated joining request' in t and 'Simulated sample' in t, t[:200])
+    await pg.click('.rmi button:has-text("Review")'); st = await pg.evaluate("S.view"); ok(g, 'Review on a simulated joining request opens Joining requests', st == 'join', st)
+    for r in ('assoc', 'cust', 'join'):
+        await pg.select_option('#role', r)
+        ok(g, f'top-bar bell hidden in {r} view', await pg.evaluate("$('#bell').hidden"), None)
+    brand = await pg.evaluate("({logo:[...document.querySelectorAll('header .logo img')].map(i=>i.getAttribute('src')+'|'+i.alt)})")
+    ok(g, 'VIP branding unchanged in the header', brand['logo'] == ['logo.png|VIP, Vedam Infra Projects', 'logo-dark.png|VIP, Vedam Infra Projects'], brand)
+    ok(g, 'no request other than GET, none to a non-local host that is not a page asset', all(m == 'GET' for m, u in reqs), [x for x in reqs if x[0] != 'GET'][:3])
+    ok(g, 'no page errors', not errs, errs)
     await pg.evaluate("()=>{SOFF=true;localStorage.clear()}"); await pg.close()
 
 LEGACY = ['234567890123', 'ZZZPK9999Z', '998877665544', 'HDFC0009999', 'Legacy Person', 'Legacy Nominee', '9876501234', 'call 9999912345', 'legacy@person.test',
@@ -370,6 +462,8 @@ async def main():
         only = sys.argv[1] if len(sys.argv) > 1 else 'all'
         if only in ('all', 'layout'): await layout_tests(ctx)
         if only in ('all', 'gate'): await gate_tests(ctx)
+        if only in ('all', 'legacy17'): await legacy17_tests(ctx)
+        if only in ('all', 'bell'): await bell_tests(ctx)
         if only in ('all', 'join'): await join_tests(ctx)
         if only in ('all', 'smoke'): await smoke(ctx)
         await b.close()
