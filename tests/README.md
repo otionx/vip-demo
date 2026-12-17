@@ -1,0 +1,24 @@
+# Tests
+
+Code tests (no browser):
+
+    node tests/parser.test.js
+
+Reads the area parser and the unit conversion straight out of `index.html` and checks joined and split
+labels, "SQ" alone, a missing unit, labels that disagree, conversion both ways and repeated imports.
+
+Browser tests (headless Chromium, real text reading in the browser):
+
+    pip install playwright pillow && playwright install chromium
+    python3 tests/browser_test.py            # all
+    python3 tests/browser_test.py layout     # layout import, review and booking price
+    python3 tests/browser_test.py join       # Join VIP sample-only path and saved data
+    python3 tests/browser_test.py smoke      # every screen still renders
+
+The script serves the repository on a local port, draws two synthetic layout drawings with
+`make_layouts.py` (plot 17 printed as "100 SY" in one and "900 SFT" in the other) and prints one
+PASS or FAIL line per check. If the text reader cannot run it says so and the layout checks are not evidence.
+
+Syntax check of the page script:
+
+    python3 -c "s=open('index.html').read();open('/tmp/app.js','w').write(s[s.rindex('<script>')+8:s.rindex('</script>')])" && node --check /tmp/app.js

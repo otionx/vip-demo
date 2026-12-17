@@ -3,6 +3,26 @@
 Every update to this demo is listed here with its version number.
 The current version is also shown at the bottom of every screen.
 
+## Version 7.2 - 17 Dec 2026
+Layout drawing: plot sizes and prices
+- Fixed: a size printed in square feet on a drawing was saved as if it were square yards (and the other way round), so the plot price and extra charges came out nine times too high or too low. The app now keeps what was printed (the text, the number and the unit) and converts it to the project's unit once, using 1 sq.yd = 9 sq.ft. In a square-yard project, a plot printed as "100 SY" and the same plot printed as "900 SFT" both save as 100 sq.yd.
+- Units recognised: SY, SYD, SQ.YD, SQ YD, SQ.YDS, SQ YARDS, S.Y, GAJ for square yards; SFT, SQFT, SQ.FT, SQ FT, SQ FEET, S.F, SF for square feet. The number and unit can be joined ("100SY") or separate ("900 SFT"). "SQ" by itself is not treated as a unit.
+- A size with no unit, with "SQ" alone, with two labels that disagree, with no size printed, or that does not fit the drawn size of the plot now waits for a person to confirm the value and the unit. Until then a new plot is not created, priced or bookable, and an existing plot keeps its area and price. The estimated size is shown only as a suggestion.
+- Check the reading shows, for each plot, the size on the drawing and the size it was saved as, with the base price and extra charges, a list of the sizes waiting for review, and a table of every size read.
+- Blocked, booked, sold, registered and mortgage plots are not changed by a drawing: not the area, the facing or the price.
+- Reading the same drawing again gives the same result. It no longer removes and re-creates plots.
+- Plots that an older version added from a drawing have no record of the unit. They are marked "Area needs a check" in the plot details, their areas, bookings and receipts are not changed, and a new block or booking waits until the area is confirmed with Edit details.
+
+Join VIP: sample only on this public demo
+- The joining form shows "Demo only. Use sample information. Nothing is sent to VIP." before starting and on every step.
+- "Start sample application" walks through the six steps with details made up by the app and placeholder pictures. The fields and uploads for Aadhaar, PAN, bank, nominee, photo and documents are removed, so nothing personal can be typed or uploaded.
+- The end screen reads "Sample application completed. Nothing was sent to VIP." The entry in Joining requests and the WhatsApp log lines for it are labelled Simulated. No message is sent or opened.
+- Office app, Joining requests: the reason for sending back or rejecting is chosen from a list instead of typed.
+- Saved data: for joining applications the browser now keeps only the application number, which sample it is, and its status, handler and history codes. Joining applications saved by older versions are rebuilt as samples when the app opens: the typed name, mobile, Aadhaar, PAN, bank, nominee, typed reason and the WhatsApp log lines for them are removed, and an associate that was created by approving one is renamed to the sample. Other saved data is not touched.
+
+Tests
+- `tests/` is new: `parser.test.js` (code tests) and `browser_test.py` (browser tests with real text reading on drawings made by `make_layouts.py`). See `tests/README.md`.
+
 ## Version 7.1 - 17 Dec 2026
 - Follow-up alarm, 5 minutes before the time: the pop-up now appears over whatever screen of the app is open, checks again every time the app is opened or brought back to the front, rings three times, and flashes the browser tab title until it is answered.
 - If the follow-up time passed while the app was in the background, the pop-up appears as soon as the app is opened again ("Follow-up was due at 11:07"), for up to an hour afterwards.
