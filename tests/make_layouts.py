@@ -2,6 +2,7 @@
 Each drawing has ten plots, 11 to 20, in two rows with a road between them.
 variant 'sy'  : plot 17 is labelled 100 SY
 variant 'sft' : plot 17 is labelled 900 SFT
+variant 'nounit' : every plot is labelled 200 with no unit, so nothing can be saved without review
 The other labels cover joined and split tokens, no unit, SQ alone, two labels that disagree, and no size."""
 import sys, os
 from PIL import Image, ImageDraw, ImageFont
@@ -33,6 +34,7 @@ def draw(variant, path):
             d.text((x + pw // 2, y + 230), str(n), font=font(40, True), fill='black', anchor='mm')
             lab = LABELS[n]
             if lab is None: lab = ['100 SY'] if variant == 'sy' else ['900 SFT']
+            if variant == 'nounit': lab = ['200']   # every size is printed without a unit
             for k, s in enumerate(lab):
                 d.text((x + pw // 2, y + 340 + k * 70), s, font=font(32), fill='black', anchor='mm')
     im.save(path)
@@ -40,6 +42,6 @@ def draw(variant, path):
 if __name__ == '__main__':
     out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(__file__), 'out')
     os.makedirs(out, exist_ok=True)
-    for v in ('sy', 'sft'):
+    for v in ('sy', 'sft', 'nounit'):
         draw(v, os.path.join(out, 'layout_' + v + '.png'))
     print('wrote', out)

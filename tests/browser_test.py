@@ -6,7 +6,7 @@ from playwright.async_api import async_playwright
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = tempfile.mkdtemp(prefix='vip-layouts-')
 subprocess.run([sys.executable, os.path.join(ROOT, 'tests', 'make_layouts.py'), OUT], check=True, stdout=subprocess.DEVNULL)
-SY, SFT = os.path.join(OUT, 'layout_sy.png'), os.path.join(OUT, 'layout_sft.png')
+SY, SFT, NOUNIT = (os.path.join(OUT, 'layout_%s.png' % v) for v in ('sy', 'sft', 'nounit'))
 class Quiet(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a, **k): pass
 H = functools.partial(Quiet, directory=ROOT)
@@ -167,6 +167,101 @@ async def layout_tests(ctx):
     ok(g, 'no page errors during layout tests', not errs, errs)
     await pg.evaluate("SOFF=true;localStorage.clear()"); await pg.close(); return True
 
+OPTS = "()=>[...document.querySelectorAll('#bkUnit option')].map(o=>o.value)"
+BKSTATE = "()=>({view:S.view,mode:S.bkMode,pid:S.bk.pid,unit:S.bk.unit,none:!!document.querySelector('#bkNone'),confirmBtn:[...document.querySelectorAll('button')].some(b=>b.textContent.trim()==='Confirm booking'),title:(document.querySelector('#bkNone h2')||{}).textContent||''})"
+
+async def gate_tests(ctx):
+    """Unverified sizes can never become bookable, and projects with nothing to book are handled. All through the UI."""
+    pg = await ctx.new_page(); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
+    await pg.goto(URL)
+    # ---- G1: import with unresolved areas, empty project ----
+    g = 'gate: unresolved import'
+    pidA = await pg.evaluate(NEWP % "{name:'G unresolved',rate:12000,area:200,auto:true}")
+    mode = await upload(pg, SY); ok(g, 'browser OCR ran', mode == 'read', mode)
+    if mode != 'read': print('NOT VERIFIED: browser OCR did not run; gate checks are not evidence.'); return
+    t = await pg.inner_text('#ldet')
+    bulk = await pg.evaluate("({same:!!document.querySelector('#rlbv,#rlbu'),btns:[...document.querySelectorAll('#ldet button')].map(b=>b.textContent.trim()).filter(x=>/confirm all|accept the estimated|estimated sizes/i.test(x)),fn:typeof rlConfirmAll})")
+    ok(g, 'review has no bulk size field and no bulk or estimate button', not bulk['same'] and not bulk['btns'] and bulk['fn'] == 'undefined' and 'Accept the estimated' not in t and 'Confirm all' not in t, bulk)
+    ok(g, 'review lists four sizes waiting', '4 sizes waiting for review' in t, t[:200])
+    await pick(pg, 20); f = await pg.evaluate("({v:$('#rlav').value,u:$('#rlau').value,use:[...document.querySelectorAll('#ldet button')].some(b=>/use this value/i.test(b.textContent))})")
+    ok(g, 'size and unit are not pre-filled from the estimate, and there is no "Use this value"', f == {'v': '', 'u': '', 'use': False}, f)
+    await pg.click('#ldet button:has-text("Confirm")'); u = await pg.evaluate(UNITS)
+    ok(g, 'pressing Confirm with nothing entered creates nothing', '20' not in u and sorted(u) == ['11', '12', '13', '14', '15', '17'], list(u))
+    await pick(pg, 16); f = await pg.evaluate("({v:$('#rlav').value,u:$('#rlau').value})")
+    ok(g, 'a printed number with no unit is not pre-filled as a verified size', f == {'v': '', 'u': ''}, f)
+    # direct booking flow through the real buttons
+    await pg.evaluate("goNav('booking')"); await pg.click('button:has-text("New booking")'); await pg.select_option('#bkProj', pidA)
+    opts = await pg.evaluate(OPTS)
+    ok(g, 'booking form offers only the six verified plots', sorted(opts) == ['11', '12', '13', '14', '15', '17'], opts)
+    r = await pg.evaluate("(()=>{const n=bookings.length;S.bk.unit=16;try{confirmBk()}catch(e){return 'threw '+e.message}return bookings.length-n})()")
+    ok(g, 'forcing an unverified plot into the booking form books nothing and does not crash', r == 0, r)
+
+    # ---- G2: existing plots whose drawing size is unresolved ----
+    g = 'gate: existing plots'
+    await pg.evaluate("go('plist')"); pidB = await pg.evaluate(NEWP % "{name:'G existing',rate:12000,area:200,count:10,start:11}")
+    await upload(pg, SY); u = await pg.evaluate("()=>Object.fromEntries(P(S.pid).units.map(u=>[u.no,{area:u.area,extra:u.extra,rev:u.rev||null,status:u.status}]))")
+    ok(g, 'unresolved plots 16, 18, 19, 20 keep 200 sq.yd and are marked as not verified', all(u[n]['area'] == 200 and u[n]['rev'] == 'layout' for n in ('16', '18', '19', '20')), {n: u[n] for n in ('16', '18', '19', '20')})
+    ok(g, 'resolved plots are not marked', all(u[n]['rev'] is None for n in ('11', '12', '13', '14', '15', '17')), u)
+    await pg.click('button:has-text("Finish")'); await pg.evaluate("lSel(16)")
+    d = await pg.evaluate("({note:!!document.querySelector('#lrev'),book:document.querySelector('#ldet button.btn.p').disabled,block:[...document.querySelectorAll('#ldet button')].find(b=>b.textContent.trim()==='Block plot').disabled})")
+    ok(g, 'plot 16 details: Book and Block plot are disabled with a not-verified note', d == {'note': True, 'book': True, 'block': True}, d)
+    r = await pg.evaluate("(()=>{L.sel=16;lBook();const v=S.view;const hold=setBlock(S.pid,16,{name:'X',by:'VIP00009',hours:24});return{view:v,hold,status:U(S.pid,16).status}})()")
+    ok(g, 'direct calls cannot book or hold plot 16 either', r == {'view': 'layout', 'hold': False, 'status': 'Available'}, r)
+    await pg.evaluate("goNav('booking')"); await pg.click('button:has-text("New booking")'); await pg.select_option('#bkProj', pidB)
+    opts = await pg.evaluate(OPTS)
+    ok(g, 'booking form leaves out the four unverified plots', sorted(opts) == ['11', '12', '13', '14', '15', '17'], opts)
+    # confirming one plot unlocks only that plot
+    await pg.evaluate("()=>{S.pid='%s';go('layout')}" % pidB); await pick(pg, 18); await pg.fill('#rlav', '900'); await pg.select_option('#rlau', 'sqft'); await pg.click('#ldet button:has-text("Confirm")')
+    u = await pg.evaluate("()=>Object.fromEntries(P(S.pid).units.map(u=>[u.no,{area:u.area,rev:u.rev||null}]))")
+    ok(g, 'confirming plot 18 saves 100 sq.yd and clears only plot 18', u['18'] == {'area': 100, 'rev': None} and all(u[n] == {'area': 200, 'rev': 'layout'} for n in ('16', '19', '20')), {n: u[n] for n in ('16', '18', '19', '20')})
+    await pg.evaluate("goNav('booking')"); await pg.click('button:has-text("New booking")'); await pg.select_option('#bkProj', pidB)
+    opts = await pg.evaluate(OPTS)
+    ok(g, 'booking form now offers plot 18 but still not 16, 19, 20', '18' in opts and not {'16', '19', '20'} & set(opts), opts)
+    await pg.evaluate("saveNow()"); await pg.reload()
+    u = await pg.evaluate("()=>Object.fromEntries(P('%s').units.map(u=>[u.no,u.rev||null]))" % pidB)
+    ok(g, 'the not-verified mark survives a refresh', u['16'] == 'layout' and u['18'] is None, u)
+    r = await pg.evaluate("(()=>{S.pid='%s';go('layout');lSel(16);lAct('edit');$('#lea').value='180';lSave();const u=U(S.pid,16);return{area:u.area,rev:u.rev||null,extra:u.extra}})()" % pidB)
+    ok(g, 'Edit details with a verified area clears the mark for that plot', r == {'area': 180, 'rev': None, 'extra': 90000}, r)
+
+    # ---- G3: project with zero bookable plots ----
+    g = 'gate: zero bookable plots'
+    await pg.evaluate("go('plist')"); pidZ = await pg.evaluate(NEWP % "{name:'G zero',rate:12000,area:200,auto:true}")
+    await upload(pg, NOUNIT); z = await pg.evaluate("({units:P(S.pid).units.length,pend:P(S.pid).real.sum.pend})")
+    ok(g, 'setup: every size is unresolved, so the project has no plots (10 waiting)', z == {'units': 0, 'pend': 10}, z)
+    # entry point 1: opening a new booking for this project (Master data > Client > Create a new client)
+    await pg.evaluate("()=>{S.master='Client';S.mc=null;go('master')}"); await pg.click('button:has-text("Create a new client")')
+    st = await pg.evaluate(BKSTATE)
+    ok(g, 'opening a new booking shows "No bookable plots", no Confirm button, no plot selected', st['view'] == 'booking' and st['none'] and st['title'] == 'No bookable plots' and not st['confirmBtn'] and st['unit'] is None and st['pid'] == pidZ, st)
+    n = await pg.evaluate("(()=>{const n=bookings.length;confirmBk();return bookings.length-n})()")
+    ok(g, 'submission is not possible from the empty state', n == 0, n)
+    await pg.click('#bkToLayout'); lay = await pg.evaluate("({view:S.view,pid:S.pid,map:L.map})"); t = await pg.inner_text('#ldet')
+    ok(g, 'the button opens that project\'s layout review', lay == {'view': 'layout', 'pid': pidZ, 'map': True} and 'Check the reading' in t, [lay, t[:80]])
+    # entry point 2: switching projects inside the booking form
+    await pg.evaluate("goNav('booking')"); await pg.click('button:has-text("New booking")')
+    before = await pg.evaluate(BKSTATE); await pg.select_option('#bkProj', pidZ); st = await pg.evaluate(BKSTATE)
+    ok(g, 'switching to it inside the form shows "No bookable plots" and drops the previous project\'s plot', before['pid'] == 'P1' and before['unit'] is not None and st['none'] and st['unit'] is None and st['pid'] == pidZ and not st['confirmBtn'], [before, st])
+    # switching back restores the normal form
+    await pg.select_option('#bkProj', 'P1'); st = await pg.evaluate(BKSTATE); opts = await pg.evaluate(OPTS)
+    ok(g, 'switching back to an eligible project restores the normal form', not st['none'] and st['confirmBtn'] and st['pid'] == 'P1' and str(st['unit']) in opts, st)
+    await pg.fill('#bn', 'Gate Buyer'); await pg.fill('#bm', '9000000009'); await pg.click('button:has-text("Confirm booking")')
+    b = await pg.evaluate("(()=>{const b=bookings[bookings.length-1];return{pid:b.pid,name:b.name,done:!!S.bkDone}})()")
+    ok(g, 'a normal booking completes on the eligible project', b == {'pid': 'P1', 'name': 'Gate Buyer', 'done': True}, b)
+    # a project with no plots at all, and one whose plots are all taken
+    await pg.evaluate("go('plist')"); pidE = await pg.evaluate(NEWP % "{name:'G empty',rate:12000,area:200,auto:true}")
+    await pg.evaluate("goNav('booking')"); await pg.click('button:has-text("New booking")'); await pg.select_option('#bkProj', pidE); st = await pg.evaluate(BKSTATE)
+    ok(g, 'a project with no plots at all also shows the empty state', st['none'] and st['unit'] is None and not st['confirmBtn'], st)
+    # once a plot is verified, booking works for the zero project
+    await pg.select_option('#bkProj', pidZ); await pg.click('#bkToLayout'); await pick(pg, 17); await pg.fill('#rlav', '900'); await pg.select_option('#rlau', 'sqft'); await pg.click('#ldet button:has-text("Confirm")')
+    await pg.evaluate("goNav('booking')"); await pg.click('button:has-text("New booking")'); await pg.select_option('#bkProj', pidZ); opts = await pg.evaluate(OPTS); st = await pg.evaluate(BKSTATE)
+    ok(g, 'after verifying plot 17 only plot 17 is offered', opts == ['17'] and not st['none'] and st['unit'] == 17, [opts, st])
+    await pg.fill('#bn', 'Zero Buyer'); await pg.fill('#bm', '9000000008'); await pg.click('button:has-text("Confirm booking")')
+    b = await pg.evaluate("(()=>{const b=bookings.find(x=>x.pid==='%s');return b&&{unit:b.unit,area:b.area,plotCost:b.plotCost,extra:b.extra}})()" % pidZ)
+    ok(g, 'booking plot 17: 100 sq.yd, 12,00,000 base, 50,000 extra', b == {'unit': 17, 'area': 100, 'plotCost': 1200000, 'extra': 50000}, b)
+    await pg.evaluate("goNav('booking')"); await pg.click('button:has-text("New booking")'); await pg.select_option('#bkProj', pidZ); st = await pg.evaluate(BKSTATE)
+    ok(g, 'with its only verified plot booked the project is back to "No bookable plots"', st['none'] and st['unit'] is None, st)
+    ok(g, 'no page errors during gate tests', not errs, errs)
+    await pg.evaluate("()=>{SOFF=true;localStorage.clear()}"); await pg.close()
+
 LEGACY = ['234567890123', 'ZZZPK9999Z', '998877665544', 'HDFC0009999', 'Legacy Person', 'Legacy Nominee', '9876501234', 'call 9999912345', 'legacy@person.test',
           '000000004821', 'ABCDE1234F', '000000127744', 'SBIN0001234', 'PQRSX6789K', '000000556612', 'LMNOP4321Q', '000000903318', 'Latha Rao', 'Prakash Reddy']
 ALLOWED_APP_KEYS = {'v', 'sample', 'id', 'sid', 'role', 'intro', 'status', 'assignee', 'on', 'assocId', 'reason', 'log'}
@@ -274,6 +369,7 @@ async def main():
         b = await p.chromium.launch(); ctx = await b.new_context(viewport={'width': 1440, 'height': 1000})
         only = sys.argv[1] if len(sys.argv) > 1 else 'all'
         if only in ('all', 'layout'): await layout_tests(ctx)
+        if only in ('all', 'gate'): await gate_tests(ctx)
         if only in ('all', 'join'): await join_tests(ctx)
         if only in ('all', 'smoke'): await smoke(ctx)
         await b.close()
