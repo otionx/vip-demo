@@ -3,6 +3,15 @@
 Every update to this demo is listed here with its version number.
 The current version is also shown at the bottom of every screen.
 
+## Version 7.7 - 19 Dec 2026
+- New project, Upload Excel: the plot list now follows the company format with these columns: S.No., Plot Number, Square Yards, Plot Facing, North, East, South, West, Status. The North, East, South and West columns say what lies on each side of the plot (a road with its width, a plot number, neighbours' land), so the boundaries and the facing are clear.
+- "Download Excel format" gives a real Excel workbook (.xlsx) with these columns and twelve example rows, ready to fill in. Older sheets with only Plot No, Area, Facing and Status still upload.
+- Plot Facing accepts a direction (East), a corner (North East Corner) or a road (100' Road). When it names a road and exactly one boundary has that road, the direction is taken from that boundary. Status accepts Available and Mortgage Plots. A total row at the bottom is ignored.
+- After the upload the preview shows each plot's four boundaries and its road charge, and says how many plots are on a road of 60 ft or wider.
+- New project, Price: new "Extra charges for road-facing plots" with two rates per sq.yd (per sq.ft for villas): 100 ft road and 60 ft road. The road is read from Plot Facing and from the four boundary columns. A road of 100 ft or wider pays the 100 ft rate, 60 ft up to 99 ft pays the 60 ft rate, and narrower roads pay nothing extra. The road charge is added on top of the facing charge and is collected in the booking as part of extra charges.
+- Plot layout, plot details: a Boundaries section shows North, East, South and West for a plot that has them, and a "Road facing" line shows the road width and its rate. Projects, project details: the extra charges line lists the road rates.
+- Existing projects and their prices are not changed.
+
 ## Version 7.6 - 19 Dec 2026
 (Version 7.5 is the layout area and Join VIP change waiting in a draft pull request, so this update is numbered 7.6.)
 - Client receipt: the associate's name is removed from the printed receipt and from the saved PDF. When the receipt is opened by the administrator in the office web app, the associate is shown in a separate box below the receipt, marked "Shown to the administrator only", and that box is not printed. A customer opening a receipt in the customer app does not see the associate on it.
