@@ -3,6 +3,12 @@
 Every update to this demo is listed here with its version number.
 The current version is also shown at the bottom of every screen.
 
+## Version 8.5 - 19 Dec 2026
+- Settings, Rules, Saved data: new Download backup button saves everything entered (projects, plots, clients, associates, receipts, vouchers, cheques, leads, staff, announcements) to one file named VIP-backup with the date and time.
+- New Restore backup button loads such a file, on this device or another one. It first shows what the file holds and what will be replaced, and restores only after "Replace and restore" is pressed.
+- The Saved data card shows how much is in this browser now and when the last backup was downloaded.
+- The backup file holds every client and associate detail that was entered, so it should be kept private. Uploaded layout drawings and photos are not in it, as before.
+
 ## Version 8.4 - 19 Dec 2026
 - Traveller ledger is now live. It lists every Associate to traveller voucher and Traveller payment voucher with the traveller, the associate, vehicle type, starting and closing reading, total, minimum and extra km, the amounts, toll and other charges, and a Print button. Before this version the ledger showed only its headings, so a saved voucher did not appear.
 - Traveller ledger: a search box finds one traveller by ID, name or mobile; "Show all" goes back to everyone.
