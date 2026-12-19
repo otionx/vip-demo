@@ -24,3 +24,9 @@ PASS or FAIL line per check. If the text reader cannot run it says so and the la
 Syntax check of the page script:
 
     python3 -c "s=open('index.html').read();open('/tmp/app.js','w').write(s[s.rindex('<script>')+8:s.rindex('</script>')])" && node --check /tmp/app.js
+
+360° studio (headless Chrome at /usr/bin/google-chrome, needs WebGL, which it provides in software):
+
+    python3 tests/tour_test.py
+
+Opens the studio and checks the viewer, placing and moving items of each kind, X, Y and Z, styles, animations, the guided tour, the plot finder, publishing and the full-window live view, and that the walk-through is still there after the page is reopened.

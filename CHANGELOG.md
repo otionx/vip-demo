@@ -3,6 +3,23 @@
 Every update to this demo is listed here with its version number.
 The current version is also shown at the bottom of every screen.
 
+## Version 8.8 - 19 Dec 2026
+360° studio (Projects, 360° view). The earlier 360° page, a flat picture with a few markers, is replaced by a full studio on a true 360° viewer. Nothing else in the app is changed, and everything already entered is kept.
+- Real 360° view: a 2:1 panorama photo is wrapped on a sphere. Drag to look around in every direction; scroll, pinch with two fingers or use + and − to zoom.
+- Ten kinds of item: boundary, plot tag, 3D text, logo / image, road arrow (straight, left, right, U-turn), location pin, amenity icon, info card, scene jump and measure line. Pick a tool on the left, then click in the view to place it.
+- Layout: scenes with thumbnails on top, tools on the left, the view in the middle, and a panel on the right in tabs. With nothing selected: Layers, Scene, Tour, Guide. With an item selected: Content, Style, Position, Animate. A small bar on the view has the everyday actions for the selected item.
+- Position: arrow pad and arrow keys, step size, turn and tilt, size, and 3D placement (face the viewer, on the ground, upright) with X, Y and Z rotation and depth.
+- Style: font, size, weight, spacing, colours, background opacity, uppercase and shadow; line and fill for a boundary.
+- Animation: looping effects (pulse, heartbeat, bounce, float, swing, blink, glow, spin, flow for road arrows) at three speeds, and an opening animation when the scene opens (fade in, zoom in, drop in, rise up; a boundary can draw itself on) with a wait time. Animations stop for people who have asked their device to reduce motion.
+- Guided tour: turn the view and add it as a stop with a caption and a stay time; Play moves the camera from stop to stop across scenes.
+- Visitor view: find a plot, show plots by status, compass, full screen and a help card. A plot tag shows the plot's live status; its card shows size, facing and price, and Start booking for a plot that can be booked.
+- Publish: keeps a copy of the walk-through and opens the live view full screen with the logo and no editing tools. Later edits are marked "Unpublished changes" until Publish is pressed again. The link of the live view ends in `#tour`.
+- Also: undo and redo, lock, hide from visitors, duplicate, bring to front and send to back, colour grading, slow auto-rotate and a fly-in when the walk-through opens.
+- The walk-through is saved in this browser with the rest of the data and is in the backup file. An uploaded 360° photo is not kept after the page is closed, like other uploads. The published copy is kept in this browser, so the live link opens on this device only until the live server version.
+- The two sample scenes use a drawn layout as a stand-in until real 360° photos are uploaded.
+- New files: `vendor/three-tour.min.js` (three.js, MIT licence, loaded only when the studio is opened), `tour/sample-360.jpg`, and `tests/tour_test.py`.
+- Tests: the 84 studio checks pass; the existing 44 parser tests and 128 browser tests still pass.
+
 ## Version 8.7 - 19 Dec 2026
 Layout drawing: plot sizes and prices (the fix that was waiting in the draft pull request)
 - Fixed: a size printed in square feet on a drawing was saved as if it were square yards (and the other way round), so the plot price and extra charges came out nine times too high or too low. The app now keeps what was printed (the text, the number and the unit) and converts it to the project's unit once, using 1 sq.yd = 9 sq.ft. In a square-yard project, a plot printed as "100 SY" and the same plot printed as "900 SFT" both save as 100 sq.yd.
