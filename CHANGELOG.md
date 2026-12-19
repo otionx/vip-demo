@@ -3,6 +3,9 @@
 Every update to this demo is listed here with its version number.
 The current version is also shown at the bottom of every screen.
 
+## Version 7.9 - 19 Dec 2026
+- Client ledger, printed copy and saved PDF: the header now also lists the rate per sq.yd (per sq.ft for villas and flats), the unit cost, the extra charges, the discount given and the net cost, before Total payable, Paid and Balance. Car parking and interest on EMIs are listed when the booking has them. The associate's name is still not printed.
+
 ## Version 7.8 - 19 Dec 2026
 - New booking (creating a client): a new "Direct booking associate" panel sits under Pricing and updates as you type. It shows the associate and ID, their commission eligibility in that project, what the commission is worked out on, the commission on this booking, the discount given to the client and where it is deducted from, the commission earned, and the amount eligible now with the booking amount paid.
 - Pricing: new "Discount deducted from" choice with two options.
