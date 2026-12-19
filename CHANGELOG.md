@@ -3,6 +3,13 @@
 Every update to this demo is listed here with its version number.
 The current version is also shown at the bottom of every screen.
 
+## Version 7.8 - 19 Dec 2026
+- New booking (creating a client): a new "Direct booking associate" panel sits under Pricing and updates as you type. It shows the associate and ID, their commission eligibility in that project, what the commission is worked out on, the commission on this booking, the discount given to the client and where it is deducted from, the commission earned, and the amount eligible now with the booking amount paid.
+- Pricing: new "Discount deducted from" choice with two options.
+  - Company account (as before): the sale value drops by the discount. In a percentage project the commission is worked out on the amount after discount, so the whole team earns a little less; in a per-sq.yd project the commission does not change.
+  - Direct associate's commission: the client still pays less by the discount, the commission is worked out on the full unit cost, and the discount is taken out of the direct associate's commission. The company and the upper line are not affected. The discount cannot be more than that associate's commission on the booking.
+- The choice is saved with the booking and shown in the cost summary, the commission split and the client ledger. Bookings made before this version are treated as "Company account", which is how they were calculated.
+
 ## Version 7.7 - 19 Dec 2026
 - New project, Upload Excel: the plot list now follows the company format with these columns: S.No., Plot Number, Square Yards, Plot Facing, North, East, South, West, Status. The North, East, South and West columns say what lies on each side of the plot (a road with its width, a plot number, neighbours' land), so the boundaries and the facing are clear.
 - "Download Excel format" gives a real Excel workbook (.xlsx) with these columns and twelve example rows, ready to fill in. Older sheets with only Plot No, Area, Facing and Status still upload.
