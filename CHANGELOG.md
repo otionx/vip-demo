@@ -3,6 +3,12 @@
 Every update to this demo is listed here with its version number.
 The current version is also shown at the bottom of every screen.
 
+## Version 7.6 - 19 Dec 2026
+(Version 7.5 is the layout area and Join VIP change waiting in a draft pull request, so this update is numbered 7.6.)
+- Client receipt: the associate's name is removed from the printed receipt and from the saved PDF. When the receipt is opened by the administrator in the office web app, the associate is shown in a separate box below the receipt, marked "Shown to the administrator only", and that box is not printed. A customer opening a receipt in the customer app does not see the associate on it.
+- Client ledger: the printed ledger and its PDF do not carry the associate's name. On screen, the administrator sees an "Associate" line in the ledger details.
+- Print size: client receipts, associate vouchers and all other vouchers and acknowledgements now print on A5 (half the size of A4), portrait, both from the Print button and as the saved PDF. Reports and ledgers stay on A4 landscape because of their wide tables. The paper size is stated under the Print button.
+
 ## Version 7.4 - 17 Dec 2026
 - Office web app, Reminders, To do tab: the two lists now sit side by side in two columns instead of one below the other. "Needs action now" is on the left and "Coming up this week" is on the right, so both are visible without scrolling. Each line shows the detail first and its action buttons underneath.
 - On a tablet or phone the two columns stack one below the other.
