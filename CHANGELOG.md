@@ -3,6 +3,16 @@
 Every update to this demo is listed here with its version number.
 The current version is also shown at the bottom of every screen.
 
+## Version 8.0 - 19 Dec 2026
+- Client receipt: when the mode of payment is Post-dated cheque, a "Cheque date" field appears for the date written on the cheque. It is required and cannot be before the receipt date. The receipt prints the cheque date and "Subject to realisation of the cheque".
+- New booking: the same Cheque date field appears when the booking amount is paid by post-dated cheque, and a cheque number is required for any cheque.
+- Every cheque taken in a client receipt or as a booking amount now goes on the cheque clearance list (Sales, Reminders, Cheques tab) with its cheque date. Before this version only the sample cheques were listed there. An ordinary cheque uses the receipt date.
+- Reminders: a pending cheque appears in To do and under the bell from 7 days before its date. On the cheque date it reads "deposit today", and after that "deposit was due". The Cheques tab lists pending cheques first with a "When" column.
+- New "Remind" button on each pending cheque queues a "Cheque deposit reminder" on WhatsApp to the customer and the associate (new template in Settings, WhatsApp).
+- Cleared marks the cheque as cleared. Bounced takes the amount back out of the client ledger with a reversal line, so the balance and the instalment go back to due, and alerts the customer, the associate and management.
+- Client ledger: a cheque payment shows its cheque date and whether it is awaiting clearance, cleared or bounced.
+- Not changed: a cheque is still counted as paid from the day the receipt is saved, until it is marked Bounced.
+
 ## Version 7.9 - 19 Dec 2026
 - Client ledger, printed copy and saved PDF: the header now also lists the rate per sq.yd (per sq.ft for villas and flats), the unit cost, the extra charges, the discount given and the net cost, before Total payable, Paid and Balance. Car parking and interest on EMIs are listed when the booking has them. The associate's name is still not printed.
 
