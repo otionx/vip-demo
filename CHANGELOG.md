@@ -3,6 +3,19 @@
 Every update to this demo is listed here with its version number.
 The current version is also shown at the bottom of every screen.
 
+## Version 8.6 - 19 Dec 2026
+Found and fixed while testing every option:
+- Office app, Joining requests: the section titles and the "Verified" tick boxes were hidden, so a joining request could not be approved. They are visible again and approval works.
+- Master data, Expense heads: the form had fields but no way to save. It now has "Add category" for site, general and office expenses. A new category is offered at once in that voucher's Category list and is kept after the page is reopened.
+- Settings, Reset to the sample data: a backup file is now downloaded first, so a reset can be undone with Restore backup.
+- An old home screen that was not linked from anywhere, and failed if opened, now opens the dashboard.
+
+Tested in this version (headless browser):
+- Every button and option on every screen of the office app, associate app, customer app and joining form was pressed, two levels deep: 6,600+ presses with no errors.
+- Entries created through the screens: projects of all three types and from Excel; plot block, edit and booking from the layout; bookings on all three payment plans; all 3 receipt types; all 11 voucher types; all 7 master data types; announcement, bonanza, social post and document upload; the joining form with photos and its approval; a lead with a call note, follow-up and Excel upload.
+- All 13 ledgers on screen, in print view and as PDF; receipt, voucher and bookings list in print view and as PDF; reading a real layout drawing.
+- Everything entered was still there after the page was reopened, and data saved by Version 7.4 opens complete.
+
 ## Version 8.5 - 19 Dec 2026
 - Settings, Rules, Saved data: new Download backup button saves everything entered (projects, plots, clients, associates, receipts, vouchers, cheques, leads, staff, announcements) to one file named VIP-backup with the date and time.
 - New Restore backup button loads such a file, on this device or another one. It first shows what the file holds and what will be replaced, and restores only after "Replace and restore" is pressed.
