@@ -3,6 +3,14 @@
 Every update to this demo is listed here with its version number.
 The current version is also shown at the bottom of every screen.
 
+## Version 8.4 - 19 Dec 2026
+- Traveller ledger is now live. It lists every Associate to traveller voucher and Traveller payment voucher with the traveller, the associate, vehicle type, starting and closing reading, total, minimum and extra km, the amounts, toll and other charges, and a Print button. Before this version the ledger showed only its headings, so a saved voucher did not appear.
+- Traveller ledger: a search box finds one traveller by ID, name or mobile; "Show all" goes back to everyone.
+- Associate to traveller voucher: new optional Vehicle no. field, shown in the ledger and on the voucher.
+- The other ledgers that showed only headings are live too: Investor (search), Landlord (search), Middleman (search), Office staff (search), Site expenses, Office expenses and General expenses. Each lists its saved vouchers with a total and a Print button, and prints with the number of entries and the total.
+- Plots position report: a Project box. "All projects" keeps the summary. Choosing a project gives a plot-by-plot report: number, area, facing, status, rate, cost, extra charges, client ID, name and mobile, associate, booking date, discount, total payable, paid, balance, registration, and a note for a block or a main road. A Status box narrows it, tiles count each status, and the printed copy carries the project totals.
+- Checked: data saved in Version 7.4 (a project, an associate, a client, receipts and vouchers) opens complete in this version.
+
 ## Version 8.3 - 19 Dec 2026
 - Associate payment ledger: the screen, the printed copy and the PDF now show these totals at the top: total eligibility commission, commission paid (before TDS), TDS deducted at 5%, Travels, Incentive, Bonanza and remaining commission payable. Remaining commission payable matches the eligibility ledger: eligibility less commission paid and travel.
 
