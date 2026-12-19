@@ -3,6 +3,13 @@
 Every update to this demo is listed here with its version number.
 The current version is also shown at the bottom of every screen.
 
+## Version 8.2 - 19 Dec 2026
+- Associate eligibility ledger, printed copy and PDF: the totals are now printed at the top: total eligibility commission, commission paid (before TDS), TDS deducted at 5%, and remaining commission payable.
+- Associate to traveller vouchers now count for the associate. The amount is shown as "Travel paid for the associate" in the eligibility ledger and is taken out of the remaining commission payable. Traveller vouchers saved before this version are picked up when the app opens.
+- Associate payment ledger: Associate to traveller vouchers are now listed, as "Travel · paid to" with the traveller's name, with no TDS, and can be printed from there. The printed ledger has totals at the top for commission, TDS, incentives and bonanza, and travel.
+- The eligibility ledger now says under the totals what counts: "Commission paid" is associate payment vouchers in the Commission category only. Incentives and bonanza are extra payments, are not taken out of the commission, and appear in the associate payment ledger.
+- Closing ledger: associate payouts are shown at the amount actually paid (TDS only on commission).
+
 ## Version 8.1 - 19 Dec 2026
 - Associate payment voucher: 5% TDS is now deducted only when the category is Commission. Incentives and Bonanza are paid in full, and the voucher then shows "Amount paid" with no TDS line. The associate payment ledger, the eligibility ledger tiles and the associate app follow the same rule. Vouchers saved earlier keep the TDS that was recorded on them.
 - Associate payment voucher: the Travel category is removed. Travel is paid through "Associate to traveller" and "Traveller payment". Older vouchers saved under Travel stay in the ledgers.
