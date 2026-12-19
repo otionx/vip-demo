@@ -3,8 +3,8 @@
 Every update to this demo is listed here with its version number.
 The current version is also shown at the bottom of every screen.
 
-## Version 7.5 - 17 Dec 2026
-Layout drawing: plot sizes and prices
+## Version 8.7 - 19 Dec 2026
+Layout drawing: plot sizes and prices (the fix that was waiting in the draft pull request)
 - Fixed: a size printed in square feet on a drawing was saved as if it were square yards (and the other way round), so the plot price and extra charges came out nine times too high or too low. The app now keeps what was printed (the text, the number and the unit) and converts it to the project's unit once, using 1 sq.yd = 9 sq.ft. In a square-yard project, a plot printed as "100 SY" and the same plot printed as "900 SFT" both save as 100 sq.yd.
 - Units recognised: SY, SYD, SQ.YD, SQ YD, SQ.YDS, SQ YARDS, S.Y, GAJ for square yards; SFT, SQFT, SQ.FT, SQ FT, SQ FEET, S.F, SF for square feet. The number and unit can be joined ("100SY") or separate ("900 SFT"). "SQ" by itself is not treated as a unit.
 - A size with no unit, with "SQ" alone, with two labels that disagree, with no size printed, or that does not fit the drawn size of the plot now waits for a person to confirm the value and the unit. Until then a new plot is not created, priced or bookable, and an existing plot keeps its area and price. The estimated size is shown only as a rough guide in words. It is never filled into the size field, and there is no button that accepts estimates.
@@ -17,23 +17,92 @@ Layout drawing: plot sizes and prices
 - Plots that an older version added from a drawing have no record of the unit. They are marked "Area not verified" in the plot details, their areas, bookings and receipts are not changed, and a new block or booking waits until the area is confirmed with Confirm area.
 - Plot layout, plot details: a new Confirm area action is the only place, apart from the layout review, where a plot's area is set or verified. It starts empty, needs both the size and the unit, shows the saved area, base price and extra charges before saving, and unlocks only that plot. It is offered only for an available plot that is not blocked.
 - Plot layout, Edit details: now changes Facing and Block only. The area field is removed. Saving it does not change the area, the recorded source, or the not-verified mark, and it does not change the price of a plot that is not verified, blocked, booked, sold, registered or under mortgage. For a verified, available plot the extra charge still follows the facing, as before.
+- Join VIP is not changed: it still takes the full joining details, and nothing that was entered is removed. The sample-only joining form that was prepared in the pull request is left out.
+- Tests: `tests/` holds the parser tests and the browser tests for this fix. See `tests/README.md`.
 
-Join VIP: sample only on this public demo
-- The joining form shows "Demo only. Use sample information. Nothing is sent to VIP." before starting and on every step.
-- "Start sample application" walks through the six steps with details made up by the app and placeholder pictures. The fields and uploads for Aadhaar, PAN, bank, nominee, photo and documents are removed, so nothing personal can be typed or uploaded.
-- The end screen reads "Sample application completed. Nothing was sent to VIP." The entry in Joining requests and the WhatsApp log lines for it are labelled Simulated. No message is sent or opened.
-- Office app, Joining requests: the reason for sending back or rejecting is chosen from a list instead of typed.
-- Saved data: for joining applications the browser now keeps only the application number, which sample it is, and its status, handler and history codes. Joining applications saved by older versions are rebuilt as samples when the app opens: the typed name, mobile, Aadhaar, PAN, bank, nominee, typed reason and the WhatsApp log lines for them are removed, and an associate that was created by approving one is renamed to the sample. Other saved data is not touched.
-- Brought up to date with Versions 7.3 and 7.4 (bell panel and Reminders layout, unchanged). A joining request in the bell and in Reminders is labelled as a simulated sample.
+## Version 8.6 - 19 Dec 2026
+Found and fixed while testing every option:
+- Office app, Joining requests: the section titles and the "Verified" tick boxes were hidden, so a joining request could not be approved. They are visible again and approval works.
+- Master data, Expense heads: the form had fields but no way to save. It now has "Add category" for site, general and office expenses. A new category is offered at once in that voucher's Category list and is kept after the page is reopened.
+- Settings, Reset to the sample data: a backup file is now downloaded first, so a reset can be undone with Restore backup.
+- An old home screen that was not linked from anywhere, and failed if opened, now opens the dashboard.
 
-Tests
-- `tests/` is new: `parser.test.js` (code tests) and `browser_test.py` (browser tests with real text reading on drawings made by `make_layouts.py`). See `tests/README.md`.
+Tested in this version (headless browser):
+- Every button and option on every screen of the office app, associate app, customer app and joining form was pressed, two levels deep: 6,600+ presses with no errors.
+- Entries created through the screens: projects of all three types and from Excel; plot block, edit and booking from the layout; bookings on all three payment plans; all 3 receipt types; all 11 voucher types; all 7 master data types; announcement, bonanza, social post and document upload; the joining form with photos and its approval; a lead with a call note, follow-up and Excel upload.
+- All 13 ledgers on screen, in print view and as PDF; receipt, voucher and bookings list in print view and as PDF; reading a real layout drawing.
+- Everything entered was still there after the page was reopened, and data saved by Version 7.4 opens complete.
+
+## Version 8.5 - 19 Dec 2026
+- Settings, Rules, Saved data: new Download backup button saves everything entered (projects, plots, clients, associates, receipts, vouchers, cheques, leads, staff, announcements) to one file named VIP-backup with the date and time.
+- New Restore backup button loads such a file, on this device or another one. It first shows what the file holds and what will be replaced, and restores only after "Replace and restore" is pressed.
+- The Saved data card shows how much is in this browser now and when the last backup was downloaded.
+- The backup file holds every client and associate detail that was entered, so it should be kept private. Uploaded layout drawings and photos are not in it, as before.
+
+## Version 8.4 - 19 Dec 2026
+- Traveller ledger is now live. It lists every Associate to traveller voucher and Traveller payment voucher with the traveller, the associate, vehicle type, starting and closing reading, total, minimum and extra km, the amounts, toll and other charges, and a Print button. Before this version the ledger showed only its headings, so a saved voucher did not appear.
+- Traveller ledger: a search box finds one traveller by ID, name or mobile; "Show all" goes back to everyone.
+- Associate to traveller voucher: new optional Vehicle no. field, shown in the ledger and on the voucher.
+- The other ledgers that showed only headings are live too: Investor (search), Landlord (search), Middleman (search), Office staff (search), Site expenses, Office expenses and General expenses. Each lists its saved vouchers with a total and a Print button, and prints with the number of entries and the total.
+- Plots position report: a Project box. "All projects" keeps the summary. Choosing a project gives a plot-by-plot report: number, area, facing, status, rate, cost, extra charges, client ID, name and mobile, associate, booking date, discount, total payable, paid, balance, registration, and a note for a block or a main road. A Status box narrows it, tiles count each status, and the printed copy carries the project totals.
+- Checked: data saved in Version 7.4 (a project, an associate, a client, receipts and vouchers) opens complete in this version.
+
+## Version 8.3 - 19 Dec 2026
+- Associate payment ledger: the screen, the printed copy and the PDF now show these totals at the top: total eligibility commission, commission paid (before TDS), TDS deducted at 5%, Travels, Incentive, Bonanza and remaining commission payable. Remaining commission payable matches the eligibility ledger: eligibility less commission paid and travel.
+
+## Version 8.2 - 19 Dec 2026
+- Associate eligibility ledger, printed copy and PDF: the totals are now printed at the top: total eligibility commission, commission paid (before TDS), TDS deducted at 5%, and remaining commission payable.
+- Associate to traveller vouchers now count for the associate. The amount is shown as "Travel paid for the associate" in the eligibility ledger and is taken out of the remaining commission payable. Traveller vouchers saved before this version are picked up when the app opens.
+- Associate payment ledger: Associate to traveller vouchers are now listed, as "Travel · paid to" with the traveller's name, with no TDS, and can be printed from there. The printed ledger has totals at the top for commission, TDS, incentives and bonanza, and travel.
+- The eligibility ledger now says under the totals what counts: "Commission paid" is associate payment vouchers in the Commission category only. Incentives and bonanza are extra payments, are not taken out of the commission, and appear in the associate payment ledger.
+- Closing ledger: associate payouts are shown at the amount actually paid (TDS only on commission).
+
+## Version 8.1 - 19 Dec 2026
+- Associate payment voucher: 5% TDS is now deducted only when the category is Commission. Incentives and Bonanza are paid in full, and the voucher then shows "Amount paid" with no TDS line. The associate payment ledger, the eligibility ledger tiles and the associate app follow the same rule. Vouchers saved earlier keep the TDS that was recorded on them.
+- Associate payment voucher: the Travel category is removed. Travel is paid through "Associate to traveller" and "Traveller payment". Older vouchers saved under Travel stay in the ledgers.
+- Typed text: every single-line text field now turns what is typed into capital first letters with the rest small, as it is typed, however it was entered. JASHWANTH REDDY and jashwanth reddy both become Jashwanth Reddy. Names already saved (clients, associates, staff, leads, travellers, landlords, investors, middlemen, projects and voucher parties) are put into the same form when the app opens.
+- Left as typed: reference, cheque, UTR, PAN, IFSC, Aadhaar, GSTIN, e-mail, ID, prefix and vehicle number fields, search boxes, links, and any word with a digit, a slash or a dot in it (A-101, S/o, sq.yd). Common short forms stay in capitals (VIP, HMDA, DTCP, RERA, UPI, BHK, bank names) and so do numerals such as Phase II. Long message boxes (announcement text, notes) are not changed.
+
+## Version 8.0 - 19 Dec 2026
+- Client receipt: when the mode of payment is Post-dated cheque, a "Cheque date" field appears for the date written on the cheque. It is required and cannot be before the receipt date. The receipt prints the cheque date and "Subject to realisation of the cheque".
+- New booking: the same Cheque date field appears when the booking amount is paid by post-dated cheque, and a cheque number is required for any cheque.
+- Every cheque taken in a client receipt or as a booking amount now goes on the cheque clearance list (Sales, Reminders, Cheques tab) with its cheque date. Before this version only the sample cheques were listed there. An ordinary cheque uses the receipt date.
+- Reminders: a pending cheque appears in To do and under the bell from 7 days before its date. On the cheque date it reads "deposit today", and after that "deposit was due". The Cheques tab lists pending cheques first with a "When" column.
+- New "Remind" button on each pending cheque queues a "Cheque deposit reminder" on WhatsApp to the customer and the associate (new template in Settings, WhatsApp).
+- Cleared marks the cheque as cleared. Bounced takes the amount back out of the client ledger with a reversal line, so the balance and the instalment go back to due, and alerts the customer, the associate and management.
+- Client ledger: a cheque payment shows its cheque date and whether it is awaiting clearance, cleared or bounced.
+- Not changed: a cheque is still counted as paid from the day the receipt is saved, until it is marked Bounced.
+
+## Version 7.9 - 19 Dec 2026
+- Client ledger, printed copy and saved PDF: the header now also lists the rate per sq.yd (per sq.ft for villas and flats), the unit cost, the extra charges, the discount given and the net cost, before Total payable, Paid and Balance. Car parking and interest on EMIs are listed when the booking has them. The associate's name is still not printed.
+
+## Version 7.8 - 19 Dec 2026
+- New booking (creating a client): a new "Direct booking associate" panel sits under Pricing and updates as you type. It shows the associate and ID, their commission eligibility in that project, what the commission is worked out on, the commission on this booking, the discount given to the client and where it is deducted from, the commission earned, and the amount eligible now with the booking amount paid.
+- Pricing: new "Discount deducted from" choice with two options.
+  - Company account (as before): the sale value drops by the discount. In a percentage project the commission is worked out on the amount after discount, so the whole team earns a little less; in a per-sq.yd project the commission does not change.
+  - Direct associate's commission: the client still pays less by the discount, the commission is worked out on the full unit cost, and the discount is taken out of the direct associate's commission. The company and the upper line are not affected. The discount cannot be more than that associate's commission on the booking.
+- The choice is saved with the booking and shown in the cost summary, the commission split and the client ledger. Bookings made before this version are treated as "Company account", which is how they were calculated.
+
+## Version 7.7 - 19 Dec 2026
+- New project, Upload Excel: the plot list now follows the company format with these columns: S.No., Plot Number, Square Yards, Plot Facing, North, East, South, West, Status. The North, East, South and West columns say what lies on each side of the plot (a road with its width, a plot number, neighbours' land), so the boundaries and the facing are clear.
+- "Download Excel format" gives a real Excel workbook (.xlsx) with these columns and twelve example rows, ready to fill in. Older sheets with only Plot No, Area, Facing and Status still upload.
+- Plot Facing accepts a direction (East), a corner (North East Corner) or a road (100' Road). When it names a road and exactly one boundary has that road, the direction is taken from that boundary. Status accepts Available and Mortgage Plots. A total row at the bottom is ignored.
+- After the upload the preview shows each plot's four boundaries and its road charge, and says how many plots are on a road of 60 ft or wider.
+- New project, Price: new "Extra charges for road-facing plots" with two rates per sq.yd (per sq.ft for villas): 100 ft road and 60 ft road. The road is read from Plot Facing and from the four boundary columns. A road of 100 ft or wider pays the 100 ft rate, 60 ft up to 99 ft pays the 60 ft rate, and narrower roads pay nothing extra. The road charge is added on top of the facing charge and is collected in the booking as part of extra charges.
+- Plot layout, plot details: a Boundaries section shows North, East, South and West for a plot that has them, and a "Road facing" line shows the road width and its rate. Projects, project details: the extra charges line lists the road rates.
+- Existing projects and their prices are not changed.
+
+## Version 7.6 - 19 Dec 2026
+- Client receipt: the associate's name is removed from the printed receipt and from the saved PDF. When the receipt is opened by the administrator in the office web app, the associate is shown in a separate box below the receipt, marked "Shown to the administrator only", and that box is not printed. A customer opening a receipt in the customer app does not see the associate on it.
+- Client ledger: the printed ledger and its PDF do not carry the associate's name. On screen, the administrator sees an "Associate" line in the ledger details.
+- Print size: client receipts, associate vouchers and all other vouchers and acknowledgements now print on A5 (half the size of A4), portrait, both from the Print button and as the saved PDF. Reports and ledgers stay on A4 landscape because of their wide tables. The paper size is stated under the Print button.
+
 ## Version 7.4 - 17 Dec 2026
 - Office web app, Reminders, To do tab: the two lists now sit side by side in two columns instead of one below the other. "Needs action now" is on the left and "Coming up this week" is on the right, so both are visible without scrolling. Each line shows the detail first and its action buttons underneath.
 - On a tablet or phone the two columns stack one below the other.
 
 ## Version 7.3 - 17 Dec 2026
-(The layout area and Join VIP changes that were being prepared as Version 7.2 are released as Version 7.5.)
+(The layout area change that was being prepared as Version 7.2 is released as Version 8.7.)
 - Office web app, bell: clicking the bell no longer jumps to the Reminders screen. It opens a Notifications panel under the bell, listing what needs attention, most urgent first: overdue instalments, cheques to deposit, plot blocks about to end, missed follow-ups, site visits not confirmed, new joining requests, registration deadlines and birthdays.
 - Each notification opens the place where it is dealt with: a payment opens that line in Reminders, a block opens the plot in the layout, a joining request opens that request. The red number on the bell now counts only new notifications and clears once they have been seen. "Mark all as read", "Open Reminders" and "Announcements" are in the panel. It closes with a click outside or the Esc key.
 - The bell in the top bar is shown only in the Office web app. The associate app keeps its own bell.

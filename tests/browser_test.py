@@ -336,15 +336,15 @@ async def bell_tests(ctx):
     await pg.goto(URL); pg.on('request', lambda r: reqs.append((r.method, r.url)))
     v0 = await pg.evaluate("S.view"); await pg.click('#bell'); st = await pg.evaluate("({view:S.view,open:!$('#bellp').hidden,items:document.querySelectorAll('#bellp .bpi').length})")
     ok(g, 'bell opens the Notifications panel and stays on the same screen', st['view'] == v0 and st['open'] and st['items'] > 0, st)
-    t = await pg.inner_text('#bellp'); ok(g, 'panel lists a simulated joining request and a plot block', 'Simulated joining request' in t and 'Block on' in t, t[:300])
-    await pg.click('#bellp .bpi:has-text("Simulated joining request")'); st = await pg.evaluate("({view:S.view,sel:JQ.sel,app:(apps.find(a=>a.id===JQ.sel)||{}).status,sample:jIsSample(apps.find(a=>a.id===JQ.sel)),closed:$('#bellp').hidden})"); body = await pg.inner_text('#main')
-    ok(g, 'joining notification opens that request, labelled Simulated', st['view'] == 'join' and st['app'] == 'Submitted' and st['sample'] and st['closed'] and 'Simulated' in body and st['sel'] in body, st)
+    t = await pg.inner_text('#bellp'); ok(g, 'panel lists a joining request and a plot block', 'New joining request' in t and 'Block on' in t, t[:300])
+    await pg.click('#bellp .bpi:has-text("New joining request")'); st = await pg.evaluate("({view:S.view,sel:JQ.sel,app:(apps.find(a=>a.id===JQ.sel)||{}).status,closed:$('#bellp').hidden})"); body = await pg.inner_text('#main')
+    ok(g, 'joining notification opens that request', st['view'] == 'join' and st['app'] == 'Submitted' and st['closed'] and st['sel'] in body, st)
     await pg.click('#bell'); await pg.click('#bellp .bpi:has-text("Block on")'); st = await pg.evaluate("({view:S.view,pid:S.pid,sel:L.sel,status:(U(S.pid,L.sel)||{}).status})"); det = await pg.inner_text('#ldet')
     ok(g, 'block notification opens the blocked plot in the layout', st['view'] == 'layout' and st['status'] == 'Blocked' and 'Blocked' in det, st)
     await pg.click('#bell'); await pg.click('#bellp button:has-text("Reminders")'); lay = await pg.evaluate("({view:S.view,cols:document.querySelectorAll('.rm2 > .card').length,tiles:document.querySelectorAll('.rmk').length,tabs:[...document.querySelectorAll('.tabs button')].map(b=>b.textContent.replace(/\\s*\\d+$/,'').trim())})")
     ok(g, 'Reminders keeps five tiles, seven tabs and the two-column To do', lay['view'] == 'remind' and lay['cols'] == 2 and lay['tiles'] == 5 and lay['tabs'] == ['To do', 'Payments', 'Cheques', 'Registrations', 'Plot blocks', 'Follow-ups and visits', 'Birthdays'], lay)
-    t = await pg.inner_text('#main'); ok(g, 'To do labels the joining request as simulated', 'Simulated joining request' in t and 'Simulated sample' in t, t[:200])
-    await pg.click('.rmi button:has-text("Review")'); st = await pg.evaluate("S.view"); ok(g, 'Review on a simulated joining request opens Joining requests', st == 'join', st)
+    t = await pg.inner_text('#main'); ok(g, 'To do lists the joining request', 'New joining request' in t, t[:200])
+    await pg.click('.rmi button:has-text("Review")'); st = await pg.evaluate("S.view"); ok(g, 'Review on a joining request opens Joining requests', st == 'join', st)
     for r in ('assoc', 'cust', 'join'):
         await pg.select_option('#role', r)
         ok(g, f'top-bar bell hidden in {r} view', await pg.evaluate("$('#bell').hidden"), None)
@@ -354,96 +354,13 @@ async def bell_tests(ctx):
     ok(g, 'no page errors', not errs, errs)
     await pg.evaluate("()=>{SOFF=true;localStorage.clear()}"); await pg.close()
 
-LEGACY = ['234567890123', 'ZZZPK9999Z', '998877665544', 'HDFC0009999', 'Legacy Person', 'Legacy Nominee', '9876501234', 'call 9999912345', 'legacy@person.test',
-          '000000004821', 'ABCDE1234F', '000000127744', 'SBIN0001234', 'PQRSX6789K', '000000556612', 'LMNOP4321Q', '000000903318', 'Latha Rao', 'Prakash Reddy']
-ALLOWED_APP_KEYS = {'v', 'sample', 'id', 'sid', 'role', 'intro', 'status', 'assignee', 'on', 'assocId', 'reason', 'log'}
-
-async def join_tests(ctx):
-    g = 'join'
-    pg = await ctx.new_page(); errs = []; reqs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
-    pg.on('request', lambda r: reqs.append((r.method, r.url, r.post_data)))
-    await pg.goto(URL)
-    # legacy storage: what Version 7.1 and earlier could have saved
-    await pg.evaluate("""(()=>{const d=JSON.parse(snap());const D=ms=>({$d:ms});
-      d.v='7.1';d.projects[0].addr='KEEPME location';d.associates.push({id:'VIP00098',name:'KEEPME Associate',role:'Associate',intro:'VIP00001',mobile:'90000 12345'});
-      d.associates.push({id:'VIP00099',name:'Legacy Person',role:'Associate',intro:'VIP00001',mobile:'9876501234',dob:'1990-05-05'});
-      d.projects.forEach(p=>{d.cut[p.id].VIP00098=1;d.cut[p.id].VIP00099=1});
-      const old=(id,o)=>Object.assign({id,role:'Associate',rel:'S/o Someone',gender:'Male',dob:'1992-04-11',email:'',occupation:'x',address:'Sample address',intro:'VIP00001',acctType:'Savings',nomRel:'Spouse',nomDob:'1994-08-02',status:'Submitted',assignee:null,on:D(Date.UTC(2026,11,13)),log:['13 Dec 2026 · Form submitted'],bank:'State Bank of India',branch:'Main branch (sample)'},o);
-      d.apps=[old('APP-0004',{name:'Legacy Person',mobile:'9876501234',email:'legacy@person.test',aadhaar:'234567890123',pan:'ZZZPK9999Z',bankName:'Legacy Person',acct:'998877665544',ifsc:'HDFC0009999',nomName:'Legacy Nominee',nomMobile:'9876501235',status:'Approved',assocId:'VIP00099',log:['13 Dec 2026 · Form submitted','14 Dec 2026 · Approved. ID VIP00099 created']}),
-        old('APP-0003',{name:'Vikram Rao',mobile:'96000 00031',aadhaar:'000000004821',pan:'ABCDE1234F',bankName:'Vikram Rao',acct:'000000127744',ifsc:'SBIN0001234',nomName:'Latha Rao',nomMobile:'96000 00032'}),
-        old('APP-0002',{name:'Sneha Reddy',role:'Director',mobile:'96000 00021',aadhaar:'000000007350',pan:'PQRSX6789K',bankName:'Sneha Reddy',acct:'000000556612',ifsc:'HDFC0000456',nomName:'Prakash Reddy',nomMobile:'96000 00022',status:'Under review',assignee:'S2'}),
-        old('APP-0001',{name:'Ganesh P',mobile:'96000 00011',aadhaar:'000000001196',pan:'LMNOP4321Q',bankName:'Ganesh P',acct:'000000903318',ifsc:'ICIC0000789',nomName:'Ramana P',nomMobile:'96000 00012',status:'Sent back',assignee:'S2',reason:'call 9999912345',log:['08 Dec 2026 · Form submitted','09 Dec 2026 · Sent back: call 9999912345']})];
-      d.seq.appSeq=4;d.waLog.unshift({time:'14 Dec 2026, now',to:'Legacy Person',role:'Applicant',tpl:'Joining request received',status:'Queued'});
-      d.waLog.unshift({time:'14 Dec 2026, now',to:'Legacy Person',role:'Applicant',tpl:'Joining request needs a correction',status:'Queued'});
-      SOFF=true;localStorage.setItem(SKEY,JSON.stringify(d))})()""")
-    raw0 = await pg.evaluate("localStorage.getItem(SKEY)")
-    ok(g, 'setup: legacy ID and bank values are in storage before load', all(x in raw0 for x in LEGACY[:9]), None)
-    await pg.reload()
-    raw = await pg.evaluate("localStorage.getItem(SKEY)")
-    left = [x for x in LEGACY if x in raw]
-    ok(g, 'legacy ID, bank, nominee and reason values are gone from storage after load', not left, left)
-    ok(g, 'unrelated demo data survives the clean-up', 'KEEPME location' in raw and 'KEEPME Associate' in raw, None)
-    d = json.loads(raw)
-    ok(g, 'stored applications hold only sample-only fields', all(set(a) <= ALLOWED_APP_KEYS and a.get('sample') is True for a in d['apps']) and len(d['apps']) == 4, [sorted(a) for a in d['apps']])
-    st = await pg.evaluate("({n:apps.length,a4:apps.find(a=>a.id==='APP-0004'),as:associates.find(a=>a.id==='VIP00099'),keep:associates.some(a=>a.name==='KEEPME Associate'),wa:waLog.filter(w=>JTPL().has(w.tpl)).length,bk:bookings.length,all:apps.every(jIsSample)})")
-    ok(g, 'old application kept as a sample with its number and status', st['a4']['status'] == 'Approved' and st['a4']['assocId'] == 'VIP00099' and st['a4']['name'] != 'Legacy Person' and st['all'], st['a4'])
-    ok(g, 'associate created from the old application is renamed to the sample', st['as']['name'] == st['a4']['name'] and st['as']['mobile'] == st['a4']['mobile'] and st['keep'], st['as'])
-    ok(g, 'old joining WhatsApp log lines are removed', st['wa'] == 0, st['wa'])
-    # the public joining path
-    base = len(reqs); await pg.evaluate("()=>{window.__opened=0;window.open=()=>{window.__opened++;return null}}")
-    await pg.select_option('#role', 'join')
-    NOTICE = 'Demo only. Use sample information. Nothing is sent to VIP.'
-    t = await pg.inner_text('.phone')
-    ok(g, 'notice shown before starting', NOTICE in t, t[:200])
-    btn = await pg.inner_text('.phone .pfoot .btn.p')
-    ok(g, 'primary action is "Start sample application"', btn.strip() == 'Start sample application', btn)
-    await pg.click('.phone .pfoot .btn.p')
-    seen = []
-    for step in range(6):
-        t = await pg.inner_text('.phone'); files = await pg.locator('.phone input[type=file]').count(); typed = await pg.locator('.phone input:not([type=file]), .phone textarea').count()
-        seen.append((step, NOTICE in t, files, typed))
-        await pg.click('#jnext')
-    ok(g, 'notice shown on all six steps', all(s[1] for s in seen) and len(seen) == 6, seen)
-    ok(g, 'no file upload control on any step', all(s[2] == 0 for s in seen), seen)
-    ok(g, 'no text entry field on any step (nothing personal can be typed)', all(s[3] == 0 for s in seen), seen)
-    t = await pg.inner_text('.phone')
-    ok(g, 'completion text is exact', 'Sample application completed. Nothing was sent to VIP.' in t, t[:300])
-    ok(g, 'no "Request sent" and no promise of a WhatsApp message', 'Request sent' not in t and 'We will message you' not in t, t[:300])
-    new = [r for r in reqs[base:] if not r[1].startswith('data:')]
-    ok(g, 'no network request during the whole joining flow', not new, new[:5])
-    opened = await pg.evaluate("window.__opened"); ok(g, 'no window or message app opened', opened == 0, opened)
-    ok(g, 'page made no non-GET request at any time', all(r[0] == 'GET' for r in reqs), [r for r in reqs if r[0] != 'GET'][:3])
-    st = await pg.evaluate("({id:apps[0].id,ok:jIsSample(apps[0]),n:apps.length,wa:waLog.filter(w=>JTPL().has(w.tpl)).map(w=>w.status)})")
-    ok(g, 'a demo-generated record was added', st['id'] == 'APP-0005' and st['ok'] and st['n'] == 5, st)
-    ok(g, 'WhatsApp log entries for it are labelled Simulated', st['wa'] and all(s == 'Simulated' for s in st['wa']), st['wa'])
-    rej = await pg.evaluate("""(()=>{const bad={...apps[0],id:'APP-0099',sid:99,aadhaar:'234567890123'};const n=apps.length;apps.unshift(bad);const kept=JSON.parse(snap()).apps.find(a=>a.id==='APP-0099');apps.shift();
-      return{isSample:jIsSample(bad),stored:kept?Object.keys(kept):null,leak:snap().includes('234567890123')}})()""")
-    ok(g, 'a record with non-sample values is not accepted as a sample and its values cannot reach storage', rej['isSample'] is False and not rej['leak'] and set(rej['stored'] or []) <= ALLOWED_APP_KEYS, rej)
-    # refresh
-    await pg.evaluate("saveNow()"); await pg.reload()
-    raw = await pg.evaluate("localStorage.getItem(SKEY)"); d = json.loads(raw)
-    ok(g, 'after refresh the sample application is still there', await pg.evaluate("apps[0].id==='APP-0005'&&jIsSample(apps[0])"), None)
-    ok(g, 'after refresh storage still holds only sample-only fields and no legacy values', all(set(a) <= ALLOWED_APP_KEYS for a in d['apps']) and not [x for x in LEGACY if x in raw], [x for x in LEGACY if x in raw])
-    await pg.evaluate("()=>{JQ.sel='APP-0005';go('join')}"); t = await pg.inner_text('#main')
-    ok(g, 'office queue labels the entry Simulated', 'Simulated' in t and 'APP-0005' in t, t[:300])
-    await pg.evaluate("()=>{for(let i=0;i<5;i++)JQ.chk['APP-0005'+i]=true;render()}"); await pg.click('button:has-text("Approve and create sample VIP ID")')
-    st = await pg.evaluate("({s:apps[0].status,id:apps[0].assocId,as:associates.some(a=>a.id===apps[0].assocId&&a.sample),wa:waLog[0].status})")
-    ok(g, 'the sample can be approved after refresh (still usable)', st['s'] == 'Approved' and st['as'] and st['wa'] == 'Simulated', st)
-    await pg.evaluate("()=>{JQ.sel='APP-0003';render()}"); has_free = await pg.locator('input#jqr').count(); await pg.select_option('select#jqr', 'pan'); await pg.click('button:has-text("Send back for correction")')
-    st = await pg.evaluate("({s:apps.find(a=>a.id==='APP-0003').status,r:apps.find(a=>a.id==='APP-0003').reason})")
-    ok(g, 'send-back reason is chosen from a list, not typed', has_free == 0 and st == {'s': 'Sent back', 'r': 'pan'}, st)
-    ok(g, 'no page errors during join tests', not errs, errs)
-    await pg.evaluate("SOFF=true;localStorage.clear()"); await pg.close()
-
 async def smoke(ctx):
     g = 'existing checks'
     pg = await ctx.new_page(); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
     await pg.goto(URL)
     ver = await pg.evaluate("APP_VERSION"); foot = await pg.inner_text('.foot')
     ok(g, 'footer shows the app version', ('Version ' + ver) in foot, [ver, foot[-80:]])
-    # V.home is an old tile screen with no link to it; it already throws on main (Version 7.1) and is left as it is
-    print('NOTE  [existing checks] V.home skipped: unreachable screen that already fails on main, not changed here')
-    n = await pg.evaluate("(()=>{let n=0;for(const v of Object.keys(V)){if(v==='home')continue;try{go(v);n++}catch(e){window.__e=(window.__e||[]).concat(v+': '+e.message)}}return n})()")
+    n = await pg.evaluate("(()=>{let n=0;for(const v of Object.keys(V)){try{go(v);n++}catch(e){window.__e=(window.__e||[]).concat(v+': '+e.message)}}return n})()")
     bad = await pg.evaluate("window.__e||[]")
     ok(g, f'every office screen renders ({n} screens)', not bad and not errs, bad + errs)
     await pg.select_option('#role', 'assoc')
@@ -464,7 +381,6 @@ async def main():
         if only in ('all', 'gate'): await gate_tests(ctx)
         if only in ('all', 'legacy17'): await legacy17_tests(ctx)
         if only in ('all', 'bell'): await bell_tests(ctx)
-        if only in ('all', 'join'): await join_tests(ctx)
         if only in ('all', 'smoke'): await smoke(ctx)
         await b.close()
     print(f"\nbrowser tests: {res['pass']} passed, {res['fail']} failed"); sys.exit(1 if res['fail'] else 0)

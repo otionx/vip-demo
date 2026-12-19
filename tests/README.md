@@ -15,7 +15,6 @@ Browser tests (headless Chromium, real text reading in the browser):
     python3 tests/browser_test.py gate       # unverified sizes cannot be held or booked; projects with nothing to book
     python3 tests/browser_test.py legacy17   # unverified plot 17 at 900 sq.yd: Edit details cannot unlock it, Confirm area can
     python3 tests/browser_test.py bell       # bell links to a simulated joining request and a plot block; Reminders layout
-    python3 tests/browser_test.py join       # Join VIP sample-only path and saved data
     python3 tests/browser_test.py smoke      # every screen still renders
 
 The script serves the repository on a local port, draws three synthetic layout drawings with
