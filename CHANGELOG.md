@@ -3,6 +3,12 @@
 Every update to this demo is listed here with its version number.
 The current version is also shown at the bottom of every screen.
 
+## Version 8.1 - 19 Dec 2026
+- Associate payment voucher: 5% TDS is now deducted only when the category is Commission. Incentives and Bonanza are paid in full, and the voucher then shows "Amount paid" with no TDS line. The associate payment ledger, the eligibility ledger tiles and the associate app follow the same rule. Vouchers saved earlier keep the TDS that was recorded on them.
+- Associate payment voucher: the Travel category is removed. Travel is paid through "Associate to traveller" and "Traveller payment". Older vouchers saved under Travel stay in the ledgers.
+- Typed text: every single-line text field now turns what is typed into capital first letters with the rest small, as it is typed, however it was entered. JASHWANTH REDDY and jashwanth reddy both become Jashwanth Reddy. Names already saved (clients, associates, staff, leads, travellers, landlords, investors, middlemen, projects and voucher parties) are put into the same form when the app opens.
+- Left as typed: reference, cheque, UTR, PAN, IFSC, Aadhaar, GSTIN, e-mail, ID, prefix and vehicle number fields, search boxes, links, and any word with a digit, a slash or a dot in it (A-101, S/o, sq.yd). Common short forms stay in capitals (VIP, HMDA, DTCP, RERA, UPI, BHK, bank names) and so do numerals such as Phase II. Long message boxes (announcement text, notes) are not changed.
+
 ## Version 8.0 - 19 Dec 2026
 - Client receipt: when the mode of payment is Post-dated cheque, a "Cheque date" field appears for the date written on the cheque. It is required and cannot be before the receipt date. The receipt prints the cheque date and "Subject to realisation of the cheque".
 - New booking: the same Cheque date field appears when the booking amount is paid by post-dated cheque, and a cheque number is required for any cheque.
