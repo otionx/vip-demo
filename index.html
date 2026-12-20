@@ -411,6 +411,14 @@ details.filt>summary{cursor:pointer;color:var(--brand);font-weight:500;min-heigh
 .page:has(.tstudio) .lead:empty{display:none}.page:has(.tstudio){max-width:none;gap:14px}.tpbody .f{text-align:left}.tpbody .f.tr{align-items:stretch}
 .stage.s3d,.tstudio.pv .stage.s3d{height:clamp(400px,calc(100vh - 344px),800px)}.trail button{padding:5px 2px 4px}.trg{padding-top:5px}
 @media (max-width:700px){.stage.s3d,.tstudio.pv .stage.s3d{height:380px}}
+.dtw{position:relative;display:block}
+.dtw .dtt{width:100%;padding-right:44px;font-variant-numeric:tabular-nums}
+.dtw .dtt.bad{border-color:var(--red);box-shadow:0 0 0 3px var(--redbg)}
+.dtw .dtb{position:absolute;right:4px;top:4px;width:34px;height:calc(100% - 8px);max-height:40px;display:grid;place-items:center;border:0;border-radius:8px;background:transparent;color:var(--muted);cursor:pointer}
+.dtw:has(.dte:not([hidden])) .dtb{height:34px}
+.dtw .dtb:hover{background:var(--greybg);color:var(--ink)}.dtw .dtb:disabled{opacity:.4;cursor:default}.dtw .dtb svg{width:17px;height:17px}
+.dtw input[type=date].dtn{position:absolute;left:0;bottom:0;width:100%;height:1px;min-height:0;padding:0;margin:0;border:0;opacity:0;pointer-events:none;background:none}
+.dtw .dte{display:block;margin-top:4px;color:var(--red);font-size:12.5px;font-weight:500}
 </style>
 </head>
 <body>
@@ -426,7 +434,7 @@ details.filt>summary{cursor:pointer;color:var(--brand);font-weight:500;min-heigh
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
 /* ---------- helpers ---------- */
-const APP_VERSION='8.8';
+const APP_VERSION='8.9';
 const ur=(p,u)=>u.rate||p.rate+(u.rise||0);
 const uq=n=>typeof n==='number'?n:"'"+String(n).replace(/[^\w-]/g,'')+"'",uv=v=>/^\d+$/.test(v)?+v:v,UW=p=>p.type==='Apartments'?'Flat':p.type==='Villas'?'Villa':'Plot';function nop(){}
 const $=s=>document.querySelector(s);
@@ -2002,6 +2010,32 @@ function repPdf(m){const {jsPDF}=window.jspdf,doc=new jsPDF({unit:'mm',format:'a
 async function saveDoc(){const m=CUR;if(!m)return;try{const blob=m.tables?repPdf(m):docPdf(m),fn=m.fname+'.pdf';if(DL)await DL.save({filename:fn,data:blob});else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fn;document.body.appendChild(a);a.click();a.remove()}toast('Saved '+fn)}catch(e){if(e&&e.code==='declined')return;toast(e&&e.code==='rate_limited'?'A save is already open. Try again in a moment':'The PDF could not be saved in this view')}}
 
 V.home=()=>V.dash();
+/* ---------- date fields: type the date (dd-mm-yyyy) or choose it from the calendar ----------
+   The calendar field already in the page keeps holding the value, so every form works as before.
+   A text box and a calendar button are placed in front of it. */
+const DMON={jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12};
+const dShow=v=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v||'');return m?m[3]+'-'+m[2]+'-'+m[1]:''};
+function dParse(t){t=String(t??'').trim();if(!t)return '';let d,m,y,x;
+ if(x=/^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(t)){y=+x[1];m=+x[2];d=+x[3]}
+ else if(x=/^(\d{2})(\d{2})(\d{4}|\d{2})$/.exec(t)){d=+x[1];m=+x[2];y=+x[3]}
+ else if(x=/^(\d{1,2})[\s\-\/.]+(\d{1,2}|[a-z]{3,9})[\s\-\/.,]+(\d{4}|\d{2})$/i.exec(t)){d=+x[1];m=/^\d+$/.test(x[2])?+x[2]:DMON[x[2].slice(0,3).toLowerCase()];y=+x[3]}
+ else return null;if(y<100)y+=2000;if(!(m>=1&&m<=12)||!(d>=1)||y<1900||y>2100)return null;const dt=new Date(y,m-1,d);if(dt.getMonth()!==m-1||dt.getDate()!==d)return null;return y+'-'+String(m).padStart(2,'0')+'-'+String(d).padStart(2,'0')}
+function dUp(n){if(!n||n.dataset.dt||n.type!=='date')return;n.dataset.dt='1';const w=document.createElement('span');w.className='dtw';
+ const t=document.createElement('input');t.type='text';t.className='dtt';t.placeholder='dd-mm-yyyy';t.maxLength=11;t.setAttribute('inputmode','numeric');t.setAttribute('autocomplete','off');t.dataset.raw='1';t.value=dShow(n.value);t.disabled=n.disabled;
+ const lab=(n.closest('label')&&n.closest('label').childNodes[0]&&n.closest('label').childNodes[0].textContent||n.getAttribute('aria-label')||'Date').trim();t.setAttribute('aria-label',lab+', type as day, month, year');
+ const b=document.createElement('button');b.type='button';b.className='dtb';b.setAttribute('aria-label','Choose '+lab.toLowerCase()+' from the calendar');b.title='Choose from the calendar';b.disabled=n.disabled;b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>';
+ const m=document.createElement('small');m.className='dte';m.hidden=true;
+ n.parentNode.insertBefore(w,n);w.append(t,b,n,m);n.classList.add('dtn');n.tabIndex=-1;n.setAttribute('aria-hidden','true');
+ const bad=msg=>{t.classList.toggle('bad',!!msg);m.hidden=!msg;m.textContent=msg||''};
+ const commit=iso=>{if(iso&&n.min&&iso<n.min)return bad('Cannot be before '+dShow(n.min));if(iso&&n.max&&iso>n.max)return bad('Cannot be after '+dShow(n.max));bad('');if(n.value===iso)return;n.value=iso;n.dispatchEvent(new Event('input',{bubbles:true}));n.dispatchEvent(new Event('change',{bubbles:true}))};
+ t.addEventListener('input',()=>{let v=t.value;if(/^\d{8}$/.test(v))t.value=v=v.slice(0,2)+'-'+v.slice(2,4)+'-'+v.slice(4);if(/^\d{1,2}[-\/.]\d{1,2}[-\/.]\d{4}$/.test(v)){const iso=dParse(v);if(iso)commit(iso)}else bad('')});
+ t.addEventListener('change',()=>{const iso=dParse(t.value);if(iso===null)return bad('Type the date as dd-mm-yyyy, for example 20-12-2026');commit(iso);if(iso&&!t.classList.contains('bad')&&t.isConnected)t.value=dShow(iso)});
+ t.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();t.dispatchEvent(new Event('change'))}});
+ t.addEventListener('focus',()=>{if(!t.classList.contains('bad')&&dParse(t.value)!==n.value)t.value=dShow(n.value)});
+ const sync=()=>{t.value=dShow(n.value);bad('')};n.addEventListener('input',sync);n.addEventListener('change',sync);
+ b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();try{if(n.showPicker)n.showPicker();else{n.focus();n.click()}}catch(_){try{n.focus()}catch(x){}}})}
+function dScan(root){if(!root||!root.querySelectorAll)return;if(root.matches&&root.matches('input[type=date]'))dUp(root);root.querySelectorAll('input[type=date]:not([data-dt])').forEach(dUp)}
+new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(dScan))).observe(document.documentElement,{childList:true,subtree:true});
 /* ---------- typed text: first letter of each word in capitals, the rest small ---------- */
 const TCKEEP=new Set(['VIP','HMDA','DTCP','RERA','GHMC','UPI','NEFT','RTGS','IMPS','TDS','EMI','PAN','KYC','BHK','MD','CRM','GST','GSTIN','SBI','HDFC','ICICI','PNB','LIC','USA','UAE','NRI']),TCROM=/^(II|III|IV|VI|VII|VIII|IX|XI|XII)$/,TCAFTER=/^(phase|block|part|sector|stage|tower|wing|venture|plot|unit)$/i;
 function tc(v){let prev='';return String(v??'').replace(/\S+/g,w=>{const keep=/\d|[@\/\\]|\.\w|^https?:/i.test(w),out=keep?w:w.replace(/[A-Za-z\u00C0-\u024F]+/g,p=>{const up=p.toUpperCase();return TCKEEP.has(up)||TCROM.test(up)||(up==='I'&&TCAFTER.test(prev))?up:up[0]+p.slice(1).toLowerCase()});prev=w;return out})}

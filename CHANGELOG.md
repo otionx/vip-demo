@@ -3,6 +3,12 @@
 Every update to this demo is listed here with its version number.
 The current version is also shown at the bottom of every screen.
 
+## Version 8.9 - 20 Dec 2026
+- Every date field can now be filled in two ways: type the date, or press the calendar button at the right of the field and choose it.
+- Typing: the day, month and year, as 20-12-2026. It also accepts 20/12/2026, 20.12.26, 20122026 (the dashes are added for you), 5-1-2027 and 20 Dec 2026. The date is always shown back as dd-mm-yyyy.
+- A date that does not exist (31-02-2027) or is outside what the field allows (a cheque date before the receipt date) is marked in red with a short message, and the earlier value is kept.
+- This covers all date fields in the office app, the booking form, receipts and vouchers, master data, announcements and the joining form. The follow-up date-and-time field in the associate app is unchanged.
+
 ## Version 8.8 - 19 Dec 2026
 360° studio (Projects, 360° view). The earlier 360° page, a flat picture with a few markers, is replaced by a full studio on a true 360° viewer. Nothing else in the app is changed, and everything already entered is kept.
 - Real 360° view: a 2:1 panorama photo is wrapped on a sphere. Drag to look around in every direction; scroll, pinch with two fingers or use + and − to zoom.
