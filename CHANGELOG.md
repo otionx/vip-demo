@@ -3,6 +3,12 @@
 Every update to this demo is listed here with its version number.
 The current version is also shown at the bottom of every screen.
 
+## Version 9.1 - 21 Dec 2026
+- Credits, Recent receipts: the list is now in serial number order with the newest number at the top and the earlier ones below it (R-0018, R-0017, R-0016 and so on), whatever date each receipt carries. The receipt number is the first column.
+- Debits, Recent vouchers: the same, by voucher number (V-0009, V-0008 and so on), for every voucher type.
+- Acknowledgements for investor receipts and associate refunds have their own A- numbers. They are also newest first, and appear among the receipts by date.
+- Both lists show the latest 15 instead of 10.
+
 ## Version 9.0 - 21 Dec 2026
 - Receipts and vouchers now print on an A4 sheet and take up only the top half of it (210 × 148.5 mm). A dashed cut line is printed at the middle, so the sheet can be cut or the other half kept blank. Before this version the page was set to A5, and on an A4 printer the receipt ran past the middle of the sheet.
 - The layout is rearranged to fit the half sheet: the details are printed in two columns, the amount box and the lines are tighter, and the signatures sit at the bottom of the half.
