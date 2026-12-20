@@ -3,6 +3,13 @@
 Every update to this demo is listed here with its version number.
 The current version is also shown at the bottom of every screen.
 
+## Version 9.2 - 21 Dec 2026
+Why a fully paid client still showed a balance: the last payment had been saved with Payment particulars set to "Other". "Other", "Registration charges" and "Late fee" are separate charges and are not counted towards the plot cost, so the balance did not come down.
+- Client ledger: a receipt saved as "Other" now has a "Count in plot balance" button. Pressing it twice moves that receipt into the plot balance. The receipt number, date and amount stay the same. It is refused if the receipt is more than the balance.
+- Client receipt, Payment particulars: new "Full balance" choice that fills in the whole remaining amount and is saved as "Full and final payment".
+- "Other" now reads "Other charges, not part of the plot cost", the group is headed "Other payments (these do not reduce the plot balance)", and a note appears under the form when one of them is chosen.
+- Client ledger: a separate charge is marked "not counted in the balance" on its line, the total row now shows the total towards the plot, and separate charges are totalled below the table.
+
 ## Version 9.1 - 21 Dec 2026
 - Credits, Recent receipts: the list is now in serial number order with the newest number at the top and the earlier ones below it (R-0018, R-0017, R-0016 and so on), whatever date each receipt carries. The receipt number is the first column.
 - Debits, Recent vouchers: the same, by voucher number (V-0009, V-0008 and so on), for every voucher type.
