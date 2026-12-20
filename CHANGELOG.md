@@ -3,6 +3,12 @@
 Every update to this demo is listed here with its version number.
 The current version is also shown at the bottom of every screen.
 
+## Version 9.6 - 21 Dec 2026
+- Accounts, Debits, Recent vouchers: new "Cancel" button on every voucher, for the administrator only, pressed twice. It is for a voucher entered by mistake.
+- The voucher is not deleted. Its number stays in the list marked Cancelled with the original amount struck through, its amounts become zero, and it comes out of every ledger and total. A cancelled associate or traveller voucher also comes out of that associate's commission paid, TDS and travel figures.
+- Accounts, Credits: the same Cancel button on acknowledgements (investor receipt, associate refund).
+- A cancelled voucher cannot be printed.
+
 ## Version 9.5 - 21 Dec 2026
 Fault fixed: the tariff typed when creating a traveller was not saved, and every traveller voucher used the standard figures (4 seater Rs 2,100 for 80 km and Rs 9 per km; 7 seater Rs 2,700 and Rs 15).
 - Traveller creation, Tariff tab: the six figures are now saved with the traveller. The standard figure is shown inside each empty box instead of in the heading, and is used only where a box is left empty.
