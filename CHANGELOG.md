@@ -3,6 +3,25 @@
 Every update to this demo is listed here with its version number.
 The current version is also shown at the bottom of every screen.
 
+## Version 9.7 - 21 Dec 2026
+Cheque date
+- Every receipt and voucher form now shows a "Cheque date" box as soon as Mode of payment is Cheque or Post-dated cheque: all 3 credit types and all 11 debit types, and the booking form. Before, it appeared only on the client receipt for a post-dated cheque.
+- For Cheque the box starts on the voucher date and can be changed. For Post-dated cheque it must be filled and cannot be before the voucher date.
+- The cheque date is printed on the voucher and shown under the mode of payment in the investor ledger.
+
+Investor payment and investor ledger
+- Investor payment: new "Payment particulars" list with Hand loan refund and Monthly interest.
+- Investor ledger: the Investor name column is removed when one investor is chosen. It stays when all investors are shown together.
+- The ledger is in two sections. 1: Hand loans and refunds, oldest first, with the loan outstanding after each line. 2: Monthly interest payments.
+- The top of the ledger shows Hand loan received, Hand loan refunded, Loan outstanding and Interest paid.
+- Investor payments saved before this version have no particulars: one whose remarks mention interest goes to section 2, the others to section 1.
+
+Closing ledger
+- Daily, Monthly, Quarterly and Annual now work, each with a list to choose the day, month, quarter or financial year. The year runs April to March.
+- Opening balance, Total credits, Total debits and Closing balance are shown for the chosen period.
+- Credits and debits are in separate tables, each with its total, and a third table lists every period with its opening and closing balance.
+- The ledger now includes every receipt and every voucher type. Before, it showed only client receipts and associate payments, and only the latest 14.
+
 ## Version 9.6 - 21 Dec 2026
 - Accounts, Debits, Recent vouchers: new "Cancel" button on every voucher, for the administrator only, pressed twice. It is for a voucher entered by mistake.
 - The voucher is not deleted. Its number stays in the list marked Cancelled with the original amount struck through, its amounts become zero, and it comes out of every ledger and total. A cancelled associate or traveller voucher also comes out of that associate's commission paid, TDS and travel figures.
