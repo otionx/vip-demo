@@ -3,6 +3,14 @@
 Every update to this demo is listed here with its version number.
 The current version is also shown at the bottom of every screen.
 
+## Version 9.3 - 21 Dec 2026
+- Client ledger: the details at the top are now in three columns, on screen, in the print view and in the PDF.
+  - Left: Project, Plot and area, Plot facing, Rate per sq.yd.
+  - Middle: Booking date, Client ID, Client name, Mobile no.
+  - Right: Plot cost, Extra charges, Discount, Net plot cost.
+- Plot facing is new on the client ledger.
+- Paid and Balance are on one line under the three columns. Car parking, and interest on EMIs with the total payable, are added to the right column only when the booking has them.
+
 ## Version 9.2 - 21 Dec 2026
 Why a fully paid client still showed a balance: the last payment had been saved with Payment particulars set to "Other". "Other", "Registration charges" and "Late fee" are separate charges and are not counted towards the plot cost, so the balance did not come down.
 - Client ledger: a receipt saved as "Other" now has a "Count in plot balance" button. Pressing it twice moves that receipt into the plot balance. The receipt number, date and amount stay the same. It is refused if the receipt is more than the balance.
