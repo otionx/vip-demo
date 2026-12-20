@@ -3,6 +3,13 @@
 Every update to this demo is listed here with its version number.
 The current version is also shown at the bottom of every screen.
 
+## Version 9.0 - 21 Dec 2026
+- Receipts and vouchers now print on an A4 sheet and take up only the top half of it (210 × 148.5 mm). A dashed cut line is printed at the middle, so the sheet can be cut or the other half kept blank. Before this version the page was set to A5, and on an A4 printer the receipt ran past the middle of the sheet.
+- The layout is rearranged to fit the half sheet: the details are printed in two columns, the amount box and the lines are tighter, and the signatures sit at the bottom of the half.
+- The same half-sheet layout is used on screen in the print preview, in the printed copy and in the saved PDF. It applies to client receipts, investor receipts, associate refunds, every voucher type and the acknowledgements.
+- The print window should be left at Paper size A4, Scale 100% and Margins Default or None. This is stated under the Print button.
+- Reports and ledgers are unchanged: A4 landscape.
+
 ## Version 8.9 - 20 Dec 2026
 - Every date field can now be filled in two ways: type the date, or press the calendar button at the right of the field and choose it.
 - Typing: the day, month and year, as 20-12-2026. It also accepts 20/12/2026, 20.12.26, 20122026 (the dashes are added for you), 5-1-2027 and 20 Dec 2026. The date is always shown back as dd-mm-yyyy.

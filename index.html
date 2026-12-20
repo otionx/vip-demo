@@ -419,6 +419,11 @@ details.filt>summary{cursor:pointer;color:var(--brand);font-weight:500;min-heigh
 .dtw .dtb:hover{background:var(--greybg);color:var(--ink)}.dtw .dtb:disabled{opacity:.4;cursor:default}.dtw .dtb svg{width:17px;height:17px}
 .dtw input[type=date].dtn{position:absolute;left:0;bottom:0;width:100%;height:1px;min-height:0;padding:0;margin:0;border:0;opacity:0;pointer-events:none;background:none}
 .dtw .dte{display:block;margin-top:4px;color:var(--red);font-size:12.5px;font-weight:500}
+.mbox.doc{max-width:820px}
+.paper.half dl{grid-template-columns:auto minmax(0,1fr) auto minmax(0,1fr);gap:6px 18px}
+.paper.half dd{text-align:left;font-weight:600}
+@media (max-width:640px){.paper.half dl{grid-template-columns:auto 1fr}.paper.half dd{text-align:right}}
+@media print{.paper.half dl{grid-template-columns:auto minmax(0,1fr) auto minmax(0,1fr)!important}.paper.half dd{text-align:left!important}}
 </style>
 </head>
 <body>
@@ -434,7 +439,7 @@ details.filt>summary{cursor:pointer;color:var(--brand);font-weight:500;min-heigh
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
 /* ---------- helpers ---------- */
-const APP_VERSION='8.9';
+const APP_VERSION='9.0';
 const ur=(p,u)=>u.rate||p.rate+(u.rise||0);
 const uq=n=>typeof n==='number'?n:"'"+String(n).replace(/[^\w-]/g,'')+"'",uv=v=>/^\d+$/.test(v)?+v:v,UW=p=>p.type==='Apartments'?'Flat':p.type==='Villas'?'Villa':'Plot';function nop(){}
 const $=s=>document.querySelector(s);
@@ -1968,16 +1973,18 @@ function vModel(r){const deb=r.side==='debits';return{fname:(deb?'VIP-Voucher-':
  pre:r.tds?[['Total amount',inr(r.amount)],['TDS deducted at 5%','− '+inr(r.tds)]]:null,amtLabel:deb?(r.tds?'Net amount paid':'Amount paid'):'Amount received',amount:r.net,sigL:deb?"Receiver's signature":'Paid by (signature)',sigN:r.sigName,sigR:'Authorised signatory',decl:deb?'I have received the above amount in full.':'Received with thanks.'}}
 const dlh=rows=>`<dl>${rows.map(r=>`<dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl>`;
 const phead=(l,v,d)=>`<div class="ph"><div><img class="plogo" src="logo.png" alt="VIP, Vedam Infra Projects"><small>Sample address, Hyderabad</small></div><div style="text-align:right"><small>${l}</small><b style="font-size:15px">${esc(v)}</b><small>${d}</small></div></div>`;
-function docPaper(m){return `<div class="paper">${phead(m.noLabel,m.no,m.date)}<h4>${m.title}</h4>${m.sub?`<div style="text-align:center;margin:-6px 0 10px;color:#4b5563">${esc(m.sub)}</div>`:''}${dlh(m.rows)}${m.pre?`<div style="margin-top:12px">${dlh(m.pre)}</div>`:''}
+/* Receipts and vouchers print on an A4 sheet and use only its top half (210 x 148.5 mm), with a cut line below. */
+const HALFCSS='@page{size:A4 portrait;margin:0}@media print{html,body{margin:0!important;padding:0!important;height:auto!important}#modal,.mbox{margin:0!important;padding:0!important}.paper.half{box-sizing:border-box;width:210mm;height:148.5mm;margin:0;padding:8mm 14mm 5mm;font-size:10pt;line-height:1.32;overflow:hidden;border:0;border-bottom:1px dashed #9ca3af;border-radius:0;display:flex;flex-direction:column;page-break-after:avoid;page-break-inside:avoid}.paper.half .plogo{height:12mm}.paper.half .ph{padding-bottom:2mm}.paper.half .ph b{font-size:12.5pt}.paper.half h4{margin:2.6mm 0 1.8mm;font-size:9.5pt}.paper.half dl{gap:1.1mm 6mm}.paper.half .amt{margin:2.6mm 0 1.2mm;padding:1.6mm 4mm;font-size:12pt}.paper.half .decl{margin-top:1.6mm}.paper.half .sig{margin-top:auto;padding-top:11mm;font-size:8.5pt}.paper.half .sig span{padding-top:1mm}.paper.half .fine{margin-top:1.2mm;font-size:7.5pt}.paper.half>div[style*="margin-top:12px"]{margin-top:1.5mm!important}.paper.half>div[style*="margin:-6px"]{margin:-1.5mm 0 1.5mm!important}}';
+function docPaper(m){return `<div class="paper half">${phead(m.noLabel,m.no,m.date)}<h4>${m.title}</h4>${m.sub?`<div style="text-align:center;margin:-6px 0 10px;color:#4b5563">${esc(m.sub)}</div>`:''}${dlh(m.rows)}${m.pre?`<div style="margin-top:12px">${dlh(m.pre)}</div>`:''}
  <div class="amt"><span>${m.amtLabel}</span><span>${inr(m.amount)}</span></div><div>Rupees ${words(m.amount)} Only</div>${m.post?`<div style="margin-top:12px">${dlh(m.post)}</div>`:''}<div class="decl">${m.decl}</div>
  <div class="sig"><span>${m.sigL}${m.sigN?`<small>${esc(m.sigN)}</small>`:''}</span><span>${m.sigR}</span></div><div class="fine">Computer generated. Prototype with sample data.</div></div>`}
 const PRNOT=['Receipt','Voucher','Print','Action','Actions'];
 function repPaper(m){return `<div class="paper">${phead('Printed on',fd(TODAY),'')}<h4>${esc(m.title)}</h4>${m.sub?`<div style="text-align:center;margin:-6px 0 10px;color:#4b5563">${esc(m.sub)}</div>`:''}${m.meta&&m.meta.length?`<div class="meta">${m.meta.map(r=>`<div><span>${esc(r[0])}</span><b>${esc(r[1])}</b></div>`).join('')}</div>`:''}
  ${m.tables.map(t=>{const keep=t.h.map((h,i)=>PRNOT.includes(h.replace(/#$/,''))?-1:i).filter(i=>i>=0),pick=r=>keep.map(i=>r[i]);return tableH(pick(t.h),t.r.map(pick),t.f?pick(t.f):null)}).join('<div style="height:14px"></div>')}<div class="fine">Computer generated. Prototype with sample data.</div></div>`}
-function showDoc(m){CUR=m;const md=$('#modal'),alone=!window.claude,can=(DL||alone)&&window.jspdf,rep=!!m.tables;{let ps=$('#pgsz');if(!ps){ps=document.createElement('style');ps.id='pgsz';document.head.appendChild(ps)}ps.textContent=rep?'@page{size:A4 landscape;margin:10mm}':'@page{size:A5 portrait;margin:8mm}@media print{.paper{padding:0;font-size:12.5px}.paper .sig{margin-top:26px}}'}
- md.innerHTML=`<div class="mbox ${rep?'wide':''}"><div class="row sb"><h2>${esc(m.head||m.title)}</h2><button class="btn s" onclick="closeRc()">Close</button></div>${rep?repPaper(m):docPaper(m)}${S.role==='admin'&&m.adm?`<div class="admo" id="rcAdm">${m.adm.map(r=>`<span>${esc(r[0])}</span><b>${esc(r[1])}</b>`).join('')}<small>Shown to the administrator only. Not printed and not in the PDF.</small></div>`:''}
+function showDoc(m){CUR=m;const md=$('#modal'),alone=!window.claude,can=(DL||alone)&&window.jspdf,rep=!!m.tables;{let ps=$('#pgsz');if(!ps){ps=document.createElement('style');ps.id='pgsz';document.head.appendChild(ps)}ps.textContent=rep?'@page{size:A4 landscape;margin:10mm}':HALFCSS}
+ md.innerHTML=`<div class="mbox ${rep?'wide':'doc'}"><div class="row sb"><h2>${esc(m.head||m.title)}</h2><button class="btn s" onclick="closeRc()">Close</button></div>${rep?repPaper(m):docPaper(m)}${S.role==='admin'&&m.adm?`<div class="admo" id="rcAdm">${m.adm.map(r=>`<span>${esc(r[0])}</span><b>${esc(r[1])}</b>`).join('')}<small>Shown to the administrator only. Not printed and not in the PDF.</small></div>`:''}
  <div class="row">${alone?`<button class="btn p" onclick="window.print()">${ic('doc')}Print</button>`:''}${can?`<button class="btn ${alone?'':'p'}" id="rcSave" onclick="saveDoc()">${ic('in')}${alone?'Save as PDF':'Save PDF to print'}</button>`:''}${m.wa?`<button class="btn" onclick="toast('Receipt sent to the customer on WhatsApp in the live app')">${ic('share')}Send on WhatsApp</button>`:''}</div>
- <p class="lead" style="margin:0">${rep?'Paper size: A4, landscape. ':'Paper size: A5, half of A4. '}${alone?'Print opens your printer dialog.':(can?'Open the saved PDF and print it.':'Saving the PDF is not available in this view.')+' In the live app, Print opens the printer dialog directly.'}</p></div>`;
+ <p class="lead" style="margin:0">${rep?'Paper size: A4, landscape. ':'Paper size: A4. This prints on the top half of the sheet, with a cut line below it. In the print window keep Paper size A4, Scale 100% and Margins Default or None. '}${alone?'Print opens your printer dialog.':(can?'Open the saved PDF and print it.':'Saving the PDF is not available in this view.')+' In the live app, Print opens the printer dialog directly.'}</p></div>`;
  md.hidden=false;md.scrollTop=0;const c=md.querySelector('button');if(c)c.focus()}
 const openRc=(bid,i)=>showDoc(rcModel(bid,i));
 function openV(no){const r=vch.find(x=>x.no===no);if(r)showDoc(vModel(r));else toast('Voucher '+no+' was not found')}
@@ -1988,15 +1995,17 @@ const pc=v=>txt(v).replace(/₹/g,'Rs. ').replace(/[–−]/g,'-').replace(/[·�
 function pdfHead(doc,L,R,m,l,v,d){let y=18;doc.setFont('helvetica','bold');if(LOGO)doc.addImage(LOGO,'PNG',L,9,34,34*439/900);else{doc.setFontSize(15);doc.text('VEDAM INFRA PROJECTS',L,y)}
  doc.setFont('helvetica','normal');doc.setFontSize(8.5);doc.setTextColor(90);doc.text(l,R,y-5,{align:'right'});doc.text('Sample address, Hyderabad',L,LOGO?31:y+5);if(d)doc.text(d,R,y+5,{align:'right'});doc.setTextColor(0);doc.setFont('helvetica','bold');doc.setFontSize(10.5);doc.text(pc(v),R,y,{align:'right'});
  y=LOGO?35:y+9;doc.setLineWidth(.6);doc.line(L,y,R,y);return y}
-function docPdf(m){const {jsPDF}=window.jspdf,doc=new jsPDF({unit:'mm',format:'a5'}),L=14,R=134,C=74;let y=pdfHead(doc,L,R,m,m.noLabel,m.no,m.date)+8;
- doc.setFont('helvetica','bold');doc.setFontSize(11);doc.text(m.title,C,y,{align:'center'});y+=5;if(m.sub){doc.setFont('helvetica','normal');doc.setFontSize(9);doc.setTextColor(90);doc.text(pc(m.sub),C,y,{align:'center'});doc.setTextColor(0);y+=4}y+=3;doc.setFontSize(9.5);
- const row=(k,v)=>{doc.setFont('helvetica','normal');doc.setTextColor(90);doc.text(pc(k),L,y);doc.setTextColor(0);const ls=doc.splitTextToSize(pc(v),70);ls.forEach((t,i)=>doc.text(t,R,y+i*4.4,{align:'right'}));y+=6+(ls.length-1)*4.4};
- m.rows.forEach(r=>row(r[0],r[1]));if(m.pre){y+=1;m.pre.forEach(r=>row(r[0],r[1]))}
- y+=1;doc.setLineWidth(.4);doc.rect(L,y,R-L,11);doc.setFont('helvetica','bold');doc.setFontSize(11.5);doc.text(m.amtLabel,L+4,y+7.2);doc.text(pc(inr(m.amount)),R-4,y+7.2,{align:'right'});y+=16;
- doc.setFont('helvetica','normal');doc.setFontSize(9);doc.splitTextToSize('Rupees '+words(m.amount)+' Only',R-L).forEach(t=>{doc.text(t,L,y);y+=4.6});y+=2;doc.setFontSize(9.5);if(m.post)m.post.forEach(r=>row(r[0],r[1]));
- doc.setFontSize(9);doc.text(m.decl,L,y+1);y=Math.max(y+22,180);if(y>192){doc.addPage();y=40}
- doc.setLineWidth(.2);doc.line(L,y,L+44,y);doc.line(R-44,y,R,y);doc.setFontSize(8.5);doc.setTextColor(90);doc.text(m.sigL,L+22,y+4.5,{align:'center'});doc.text(m.sigR,R-22,y+4.5,{align:'center'});if(m.sigN){doc.setTextColor(0);doc.text(pc(m.sigN),L+22,y+8.8,{align:'center'});doc.setTextColor(90)}
- doc.text('Computer generated. Prototype with sample data.',C,202,{align:'center'});return doc.output('blob')}
+function docPdf(m){const {jsPDF}=window.jspdf,doc=new jsPDF({unit:'mm',format:'a4'}),L=14,R=196,C=105,X2=108,VW=52,LH=4.9;let y=pdfHead(doc,L,R,m,m.noLabel,m.no,m.date)+6;
+ doc.setFont('helvetica','bold');doc.setFontSize(10.5);doc.text(m.title,C,y,{align:'center'});y+=4.6;if(m.sub){doc.setFont('helvetica','normal');doc.setFontSize(8.5);doc.setTextColor(90);doc.text(pc(m.sub),C,y,{align:'center'});doc.setTextColor(0);y+=3.6}y+=2;
+ /* details in two columns: label then value, twice per line */
+ const pairs=rows=>{doc.setFontSize(9);const lw=Math.min(50,Math.max(24,...rows.map(r=>doc.getTextWidth(pc(r[0]))+3)));for(let i=0;i<rows.length;i+=2){let h=1;[rows[i],rows[i+1]].forEach((r,c)=>{if(!r)return;const x=c?X2:L;doc.setFont('helvetica','normal');doc.setTextColor(90);doc.text(pc(r[0]),x,y);doc.setTextColor(0);doc.setFont('helvetica','bold');const ls=doc.splitTextToSize(pc(r[1]),(c?R-X2:X2-L-4)-lw);ls.slice(0,3).forEach((t,k)=>doc.text(t,x+lw,y+k*4));h=Math.max(h,Math.min(3,ls.length))});y+=LH+(h-1)*4}doc.setFont('helvetica','normal')};
+ pairs(m.rows);if(m.pre){y+=.6;pairs(m.pre)}
+ y+=.6;doc.setLineWidth(.4);doc.rect(L,y,R-L,9);doc.setFont('helvetica','bold');doc.setFontSize(11);doc.text(m.amtLabel,L+4,y+6);doc.text(pc(inr(m.amount)),R-4,y+6,{align:'right'});y+=13;
+ doc.setFont('helvetica','normal');doc.setFontSize(8.8);doc.splitTextToSize('Rupees '+words(m.amount)+' Only',R-L).forEach(t=>{doc.text(t,L,y);y+=4.2});y+=1;if(m.post)pairs(m.post);
+ doc.setFont('helvetica','normal');doc.setFontSize(8.8);doc.text(m.decl,L,y+.5);
+ const sy=Math.min(137,Math.max(y+14,134));doc.setLineWidth(.2);doc.line(L,sy,L+46,sy);doc.line(R-46,sy,R,sy);doc.setFontSize(8);doc.setTextColor(90);doc.text(m.sigL,L+23,sy+3.6,{align:'center'});doc.text(m.sigR,R-23,sy+3.6,{align:'center'});if(m.sigN){doc.setTextColor(0);doc.text(pc(m.sigN),L+23,sy+7,{align:'center'});doc.setTextColor(90)}
+ doc.setFontSize(7);doc.text('Computer generated. Prototype with sample data.',C,145.5,{align:'center'});doc.setTextColor(0);
+ doc.setLineWidth(.15);doc.setDrawColor(150);doc.setLineDashPattern([1.5,1.5],0);doc.line(0,148.5,210,148.5);doc.setLineDashPattern([],0);doc.setDrawColor(0);return doc.output('blob')}
 function repPdf(m){const {jsPDF}=window.jspdf,doc=new jsPDF({unit:'mm',format:'a4',orientation:'landscape'}),L=10,R=287,W=R-L;let y=pdfHead(doc,L,R,m,'Printed on',fd(TODAY),'')+7;
  doc.setFont('helvetica','bold');doc.setFontSize(12);doc.text(pc(m.title),L,y);if(m.sub){doc.setFont('helvetica','normal');doc.setFontSize(9);doc.setTextColor(90);doc.text(pc(m.sub),R,y,{align:'right'});doc.setTextColor(0)}y+=6;
  if(m.meta&&m.meta.length){doc.setFontSize(8.5);doc.setFont('helvetica','normal');const off=Math.min(W/3-24,Math.max(42,...m.meta.map(r=>doc.getTextWidth(pc(r[0])+':')+3)));m.meta.forEach((r,i)=>{const cx=L+(i%3)*(W/3);doc.setFont('helvetica','normal');doc.setTextColor(90);doc.text(pc(r[0])+':',cx,y);doc.setTextColor(0);doc.text(pc(r[1]),cx+off,y);if(i%3===2||i===m.meta.length-1)y+=4.6});y+=2}
