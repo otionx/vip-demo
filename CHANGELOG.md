@@ -3,6 +3,13 @@
 Every update to this demo is listed here with its version number.
 The current version is also shown at the bottom of every screen.
 
+## Version 9.5 - 21 Dec 2026
+Fault fixed: the tariff typed when creating a traveller was not saved, and every traveller voucher used the standard figures (4 seater Rs 2,100 for 80 km and Rs 9 per km; 7 seater Rs 2,700 and Rs 15).
+- Traveller creation, Tariff tab: the six figures are now saved with the traveller. The standard figure is shown inside each empty box instead of in the heading, and is used only where a box is left empty.
+- Associate to traveller voucher: the fare is calculated from the tariff of the chosen traveller, and the tariff in use is shown on the form.
+- Master data, Traveller: new table "Tariff of each traveller" where the figures of any traveller can be changed. Travellers created before this version start on the standard figures and need their tariff entered here once.
+- Vouchers already saved keep the amount they were saved with.
+
 ## Version 9.4 - 21 Dec 2026
 - Client ledger: new "Cancel receipt" button on each receipt, for the administrator only, pressed twice. It is for a receipt entered by mistake. The receipt is not deleted: it stays in the ledger marked Cancelled, with a reversal line under it, and its amount comes back out of the totals. A pending cheque on that receipt leaves the cheque list.
 - Client ledger: a receipt with the same amount, date and particulars as an earlier one is flagged "Looks like a repeat of R-...".
