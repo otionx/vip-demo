@@ -3,6 +3,11 @@
 Every update to this demo is listed here with its version number.
 The current version is also shown at the bottom of every screen.
 
+## Version 9.4 - 21 Dec 2026
+- Client ledger: new "Cancel receipt" button on each receipt, for the administrator only, pressed twice. It is for a receipt entered by mistake. The receipt is not deleted: it stays in the ledger marked Cancelled, with a reversal line under it, and its amount comes back out of the totals. A pending cheque on that receipt leaves the cheque list.
+- Client ledger: a receipt with the same amount, date and particulars as an earlier one is flagged "Looks like a repeat of R-...".
+- Client receipt: saving a receipt identical to one already saved for that client now stops with a warning first. Pressing Save again saves it, for a real second payment.
+
 ## Version 9.3 - 21 Dec 2026
 - Client ledger: the details at the top are now in three columns, on screen, in the print view and in the PDF.
   - Left: Project, Plot and area, Plot facing, Rate per sq.yd.
