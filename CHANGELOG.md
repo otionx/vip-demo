@@ -3,6 +3,13 @@
 Every update to this demo is listed here with its version number.
 The current version is also shown at the bottom of every screen.
 
+## Version 10.3 - 22 Dec 2026
+Layout reading
+- Fault fixed: on a coloured layout where the plots are filled with a colour (yellow, pastel shades) and outlined in dark lines, the reader found none of the plots. It treated the coloured fill as ink, so whole blocks merged into one area.
+- The reader now looks for plots in two ways, dark lines on a light sheet and any sharp change of colour, and uses whichever finds more plot-shaped areas. Black and white drawings are read as before.
+- Test results on drawings of 132 plots: yellow plots with black lines 0 found before, 132 now; mixed pastel plots (JPG) 0 before, 132 now; a tilted, soft, unevenly lit photograph of the yellow layout 132 found.
+- tests/make_color_layouts.py draws the coloured test layouts.
+
 ## Version 10.2 - 21 Dec 2026
 - New booking, Cost summary: the interest line now states the rate it was worked out from, for example "Interest over the tenure, at 12% per year on the reducing balance". With 0% it reads "Interest: None (0%)", so it is clear at a glance whether a rate is set.
 

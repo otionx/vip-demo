@@ -442,7 +442,7 @@ details.filt>summary{cursor:pointer;color:var(--brand);font-weight:500;min-heigh
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
 /* ---------- helpers ---------- */
-const APP_VERSION='10.2';
+const APP_VERSION='10.3';
 const ur=(p,u)=>u.rate||p.rate+(u.rise||0);
 const uq=n=>typeof n==='number'?n:"'"+String(n).replace(/[^\w-]/g,'')+"'",uv=v=>/^\d+$/.test(v)?+v:v,UW=p=>p.type==='Apartments'?'Flat':p.type==='Villas'?'Villa':'Plot';function nop(){}
 const $=s=>document.querySelector(s);
@@ -1636,11 +1636,17 @@ function mobileView(){const a=S.role==='assoc';return `<div class="page"><div cl
 
 /* ---------- real layout drawings ---------- */
 const RLC={Available:[34,160,107],Blocked:[226,178,3],Booked:[59,108,246],Sold:[176,112,58],Registered:[143,95,208],Mortgage:[154,163,178]};
-function rlDetect(src){const W=src.width,H=src.height,N=W*H,d=src.getContext('2d',{willReadFrequently:true}).getImageData(0,0,W,H).data,g=new Uint8Array(N),hist=new Uint32Array(256);
+/* Two ways of finding the plot boundaries. "ink": dark lines on a light sheet (scans, black and white drawings).
+   "edge": any sharp change of colour, which is what a coloured brochure layout has - filled plots, coloured roads, white or black lines.
+   Both are tried and the one that finds more plot-shaped areas is used. */
+function rlDetect(src){const a=rlDet(src,'ink');let b=null;try{b=rlDet(src,'edge')}catch(e){}const n=R=>R?R.regions.length:0;const R=n(b)>n(a)*1.2+2?b:a;R.det=R===b?'edge':'ink';R.alt=[n(a),n(b)];return R}
+function rlDet(src,how){const W=src.width,H=src.height,N=W*H,d=src.getContext('2d',{willReadFrequently:true}).getImageData(0,0,W,H).data,g=new Uint8Array(N),hist=new Uint32Array(256);
  for(let i=0;i<N;i++){const r0=d[i*4],g0=d[i*4+1],b0=d[i*4+2],a=d[i*4+3]/255,sat=(Math.max(r0,g0,b0)-Math.min(r0,g0,b0))/255,v=((r0*77+g0*150+b0*29)>>8)*(1-.6*sat*sat)*a+255*(1-a);g[i]=v;hist[g[i]]++}
  let sumAll=0;for(let t=0;t<256;t++)sumAll+=t*hist[t];let sumB=0,wB=0,best=0,T=128;for(let t=0;t<256;t++){wB+=hist[t];if(!wB)continue;const wF=N-wB;if(!wF)break;sumB+=t*hist[t];const mB=sumB/wB,mF=(sumAll-sumB)/wF,v=wB*wF*(mB-mF)*(mB-mF);if(v>best){best=v;T=t}}
  let dk=0;for(let i=0;i<N;i++)if(g[i]<=T)dk++;const inv=dk>N/2,wall=new Uint8Array(N);
- for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=y*W+x;if((g[i]<=T)!==inv){wall[i]=1;if(x>0)wall[i-1]=1;if(x<W-1)wall[i+1]=1;if(y>0)wall[i-W]=1;if(y<H-1)wall[i+W]=1}}
+ if(how==='edge'){const E=34,df=(i,j)=>{const p=i*4,q=j*4;return Math.max(Math.abs(d[p]-d[q]),Math.abs(d[p+1]-d[q+1]),Math.abs(d[p+2]-d[q+2]))};
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=y*W+x;if(x<W-1&&df(i,i+1)>E){wall[i]=1;wall[i+1]=1}if(y<H-1&&df(i,i+W)>E){wall[i]=1;wall[i+W]=1}}}
+ else for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=y*W+x;if((g[i]<=T)!==inv){wall[i]=1;if(x>0)wall[i-1]=1;if(x<W-1)wall[i+1]=1;if(y>0)wall[i-W]=1;if(y<H-1)wall[i+W]=1}}
  const label=new Int32Array(N),stack=new Int32Array(N),raw=[];
  for(let s0=0;s0<N;s0++){if(wall[s0]||label[s0])continue;const id=raw.length+1;let sp=0,a=0,x0=W,y0=H,x1=0,y1=0,sx=0,sy=0,edge=false;stack[sp++]=s0;label[s0]=id;
   while(sp){const i=stack[--sp],x=i%W,y=(i-x)/W;a++;sx+=x;sy+=y;if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;if(x===0||y===0||x===W-1||y===H-1)edge=true;
@@ -1774,7 +1780,7 @@ function rlSet(v,make){const p=P(S.pid),R=p.real,r=R.regions[L.rsel-1];if(!r)ret
 function rlMort(on){const p=P(S.pid),r=p.real.regions[L.rsel-1],u=r&&r.unit!=null&&U(p.id,r.unit);if(!u||u.block||!['Available','Mortgage'].includes(u.status))return;u.status=on?'Mortgage':'Available';render()}
 function rlEdit(k,v){const p=P(S.pid),r=p.real.regions[L.rsel-1],u=r&&r.unit!=null&&U(p.id,r.unit);if(!u)return;if(rlLocked(u))return toast('This '+UW(p).toLowerCase()+' is '+u.status.toLowerCase()+', so it cannot be changed here');if(k!=='facing')return;u.facing=v;setX(p,u);render()}
 async function rlUse(p,canvas,name,hi,north){if(L.busy)return;L.std=false;L.map=false;L.sel=null;L.rsel=null;L.act=null;S.pid=p.id;if(S.view!=='layout')go('layout');rlBusy('Finding plot outlines on the drawing…');await new Promise(r=>setTimeout(r,60));let sm=null;
- try{const R=rlDetect(canvas);if(!R.regions.length){L.busy=null;render();toast('No plot outlines could be found. The drawing needs clear, closed plot boundary lines');return}
+ try{const R=rlDetect(canvas);if(!R.regions.length){L.busy=null;render();toast('No plot outlines could be found. Each plot needs a clear boundary, either a line or a change of colour, and the picture must be a straight, sharp JPG or PNG');return}
   R.name=name;R.hi=hi||canvas;R.north=north||0;p.real=R;let ocr=true;try{await rlRead(R,rlBusy)}catch(e){ocr=false}
   rlBusy('Working out facings…');rlNumber(p,R,ocr);rlFacing(R);if(ocr){let k=0;rlLive(p).forEach(r=>{if(r.num==null&&r.openN===4&&!r.hatch){r.dead=true;k++;for(let y=r.y0;y<=r.y1;y++)for(let x=r.x0;x<=r.x1;x++){const i=y*R.W+x;if(R.label[i]===r.id)R.label[i]=0}}});if(k){R.skip+=k;rlFacing(R)}}rlMarks(R);sm=rlApply(p,R)}catch(e){p.real=null;toast('The drawing could not be analysed. Try a clearer image')}finally{L.busy=null}
  if(!sm){render();return}L.map=true;L.z=1;lReset0();render();toast(sm.ocr?sm.found+' plots found. '+sm.read+' numbers read from the drawing'+(sm.miss?', '+sm.miss+' to check':'')+(sm.pend?'. '+sm.pend+' size'+(sm.pend===1?'':'s')+' waiting for you to confirm':''):sm.found+' plots found. Numbers could not be read, so they are set in reading order')}
