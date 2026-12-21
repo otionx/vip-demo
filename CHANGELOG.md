@@ -3,6 +3,9 @@
 Every update to this demo is listed here with its version number.
 The current version is also shown at the bottom of every screen.
 
+## Version 10.2 - 21 Dec 2026
+- New booking, Cost summary: the interest line now states the rate it was worked out from, for example "Interest over the tenure, at 12% per year on the reducing balance". With 0% it reads "Interest: None (0%)", so it is clear at a glance whether a rate is set.
+
 ## Version 10.1 - 21 Dec 2026
 - Fault fixed: when the heading of one box ran to two lines, that box sat lower than the box beside it (New booking, Late fee and Grace period). Boxes in the same row now line up on every form.
 - Date boxes sat 4 px higher than the box beside them. Fixed.
