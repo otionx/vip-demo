@@ -3,6 +3,16 @@
 Every update to this demo is listed here with its version number.
 The current version is also shown at the bottom of every screen.
 
+## Version 10.0 - 21 Dec 2026
+Printing of ledgers and reports
+- Fault fixed: on a report longer than one page the Total line was printed at the foot of every page. It is now printed once, after the last row on the last page.
+- Fault fixed: wide reports were cut off at the right edge of the sheet (in the plots position report the Balance column was clipped and Registration and Note were lost). Wide tables now print in smaller type so every column fits on A4 landscape.
+- A row is no longer split across two pages.
+
+Plots position report
+- The square yards are shown beside each count: Available, Blocked, Booked, Registered and Mortgage, on screen and in the print.
+- When a status is chosen, the table and its Total line cover only those plots, and the heading shows the number and square yards of that status.
+
 ## Version 9.9 - 21 Dec 2026
 - Associate to traveller voucher: Mode of payment, Cheque date and Reference / cheque no. are removed from the form and from the print. The print is headed "Travel voucher" and shows "Trip amount".
 - Closing ledger: Associate to traveller vouchers are no longer included, so they do not change the credits, debits or balances. This applies to the ones already saved as well.
