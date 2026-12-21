@@ -3,6 +3,14 @@
 Every update to this demo is listed here with its version number.
 The current version is also shown at the bottom of every screen.
 
+## Version 9.9 - 21 Dec 2026
+- Associate to traveller voucher: Mode of payment, Cheque date and Reference / cheque no. are removed from the form and from the print. The print is headed "Travel voucher" and shows "Trip amount".
+- Closing ledger: Associate to traveller vouchers are no longer included, so they do not change the credits, debits or balances. This applies to the ones already saved as well.
+- These vouchers still appear in the associate payment ledger (Travel) and the traveller ledger.
+- Recent vouchers shows them as "Recorded" instead of "Paid".
+- The voucher is refused when the ending reading is not more than the starting reading. Before, it was saved as a trip of 0 km at the minimum charge.
+- Fault fixed: the tariff note on this voucher kept saying "Choose the Traveller ID to see the tariff" after a traveller was chosen. It now shows that traveller's tariff at once, and changes with the vehicle type.
+
 ## Version 9.8 - 21 Dec 2026
 - Associate payment ledger: the vouchers are now grouped by category instead of listed by date. The order is Commission, Travel, Incentives, Bonanza. Inside each group the vouchers are in date order, and each group ends with its own total line (number of vouchers, total paid, TDS, collected). The grand total is at the bottom.
 - The same grouping is in the print view and the PDF.
