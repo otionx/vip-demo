@@ -3,6 +3,10 @@
 Every update to this demo is listed here with its version number.
 The current version is also shown at the bottom of every screen.
 
+## Version 9.8 - 21 Dec 2026
+- Associate payment ledger: the vouchers are now grouped by category instead of listed by date. The order is Commission, Travel, Incentives, Bonanza. Inside each group the vouchers are in date order, and each group ends with its own total line (number of vouchers, total paid, TDS, collected). The grand total is at the bottom.
+- The same grouping is in the print view and the PDF.
+
 ## Version 9.7 - 21 Dec 2026
 Cheque date
 - Every receipt and voucher form now shows a "Cheque date" box as soon as Mode of payment is Cheque or Post-dated cheque: all 3 credit types and all 11 debit types, and the booking form. Before, it appeared only on the client receipt for a post-dated cheque.
