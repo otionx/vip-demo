@@ -3,6 +3,11 @@
 Every update to this demo is listed here with its version number.
 The current version is also shown at the bottom of every screen.
 
+## Version 10.1 - 21 Dec 2026
+- Fault fixed: when the heading of one box ran to two lines, that box sat lower than the box beside it (New booking, Late fee and Grace period). Boxes in the same row now line up on every form.
+- Date boxes sat 4 px higher than the box beside them. Fixed.
+- The same fault is fixed wherever it occurred, including Cheque date beside Reference / cheque no. on the receipt and voucher forms.
+
 ## Version 10.0 - 21 Dec 2026
 Printing of ledgers and reports
 - Fault fixed: on a report longer than one page the Total line was printed at the foot of every page. It is now printed once, after the last row on the last page.

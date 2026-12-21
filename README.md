@@ -3,7 +3,7 @@
 Clickable demo of the Vedam Infra Projects application. All names and figures are sample data.
 From Version 3.6 the data you enter is saved in your browser on that device, so it is still there after closing and reopening. It is not shared between devices or people. Use Settings > Rules > Reset to the sample data to start fresh.
 
-**Current version: 10.0**
+**Current version: 10.1**
 
 ## Files
 - `index.html` - the whole demo
