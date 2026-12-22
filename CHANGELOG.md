@@ -3,6 +3,16 @@
 Every update to this demo is listed here with its version number.
 The current version is also shown at the bottom of every screen.
 
+## Version 10.4 - 22 Dec 2026
+AI layout reading (optional)
+- Rules and open points, new card "AI layout reading": choose Claude (Anthropic API) or ChatGPT (OpenAI API), paste an API key, pick the model, switch it on. "Check connection" lists the models the key can use.
+- With it on, an uploaded layout is read by the AI instead of the built-in reader. The app still draws the plot outlines; it then sends the drawing to the AI in parts, with a small numbered tag on every outline, and the AI reports for each tag whether it is a plot, the plot number and the printed size.
+- Areas the AI says are not plots (park, road, amenity) are left out. Plot numbers the AI can see that have no outline are listed under "Seen by AI but not outlined".
+- The size rules are unchanged: a size is used only when it is printed with its unit; anything else waits for Confirm area and cannot be booked.
+- The summary shows who read the drawing, the model, and the tokens used. If the AI cannot be reached or the key is refused, the built-in reader is used and the reason is shown.
+- The key is kept only in this browser, under its own storage key. It is not part of the saved data or the backup file.
+- Not yet tested against the real Claude or OpenAI service: this build was tested with simulated replies in both formats (tests/ai_reader_test.py). The first real run needs a key with credits.
+
 ## Version 10.3 - 22 Dec 2026
 Layout reading
 - Fault fixed: on a coloured layout where the plots are filled with a colour (yellow, pastel shades) and outlined in dark lines, the reader found none of the plots. It treated the coloured fill as ink, so whole blocks merged into one area.
